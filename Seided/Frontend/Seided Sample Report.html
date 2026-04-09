@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seided Sample Report</title>
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-deep: #0D1F3C;
+    --gold: #C8A84B;
+    --gold-light: #E2C67A;
+    --text: #1A2A3A;
+    --muted: #5D738F;
+    --bg: #F4F7FC;
+    --line: #DCE6F2;
+    --green: #1E7D34;
+    --orange: #C46A00;
+    --red: #B83030;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 72%);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 64px;
+    background: var(--navy-deep);
+    border-bottom: 1px solid rgba(200,168,75,0.22);
+    z-index: 10;
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+  }
+  .brand-title { color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand-sub { color: #7D98B7; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: -2px; }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    color: #8CAAC7;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: #FFFFFF; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .hero {
+    padding: 116px 0 56px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(ellipse 62% 64% at 88% 10%, rgba(200,168,75,0.23) 0%, transparent 64%),
+      linear-gradient(120deg, #0D1F3C 0%, #162F55 48%, #1B3A6B 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: end;
+  }
+  .eyebrow {
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.06;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    color: #AFC3D8;
+    font-size: 17px;
+    max-width: 620px;
+  }
+  .hero-card {
+    border: 1px solid rgba(200,168,75,0.35);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .hero-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+  }
+  .hero-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .hero-label { color: #9FB8D3; font-size: 12px; }
+  .hero-value { color: #FFFFFF; font-size: 13px; font-weight: 700; text-align: right; }
+
+  .status-banner {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(30, 125, 52, 0.18);
+    border: 1px solid rgba(30, 125, 52, 0.55);
+    color: #BDEBC7;
+    font-size: 14px;
+    display: none;
+  }
+  .status-banner.show { display: block; }
+  .demo-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(200,168,75,0.45);
+    background: rgba(200,168,75,0.14);
+    color: #E6D9B2;
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 640px;
+  }
+
+  .section {
+    padding: 52px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2 {
+    color: var(--navy);
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.14;
+    letter-spacing: -0.45px;
+    margin-bottom: 14px;
+  }
+  .muted { color: var(--muted); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .metric {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .metric-label { font-size: 11px; color: #7F93AC; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 2px; }
+  .metric-value { color: var(--navy); font-size: 16px; font-weight: 700; }
+
+  .verdict {
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(27,58,107,0.16);
+  }
+  .verdict-head {
+    padding: 16px 20px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1.1px;
+  }
+  .verdict-body {
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-left: 4px solid var(--gold);
+    color: #334459;
+  }
+
+  .cost-table {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #E9EEF5;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-label { color: #4E647F; font-size: 14px; }
+  .cost-value { color: var(--navy); font-weight: 700; font-size: 14px; }
+  .cost-row.total {
+    background: var(--navy);
+  }
+  .cost-row.total .cost-label { color: #fff; font-weight: 700; }
+  .cost-row.total .cost-value { color: var(--gold); }
+
+  .flag-list, .strategy-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .flag-item, .strategy-item {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--line);
+    background: #fff;
+    color: #34465B;
+    font-size: 14px;
+  }
+  .strategy-item {
+    background: #F3F8FF;
+    border-left-color: #B3C8E3;
+  }
+  .flag-item.red { border-left-color: var(--red); background: #FFF2F2; }
+  .flag-item.yellow { border-left-color: var(--orange); background: #FFF9F0; }
+  .flag-item.green { border-left-color: var(--green); background: #F2FBF4; }
+
+  .cta-band {
+    margin-top: 22px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: #fff;
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cta-button {
+    background: var(--gold);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cta-button:hover { background: var(--gold-light); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    color: #6E88A7;
+    font-size: 13px;
+    padding: 20px 0 34px;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .metric-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="Seided%20Landing%20Page.html">
+      <div class="mark">
+        <svg viewBox="0 0 24 20" width="18" height="16" fill="none">
+          <path d="M12 1L23 19H1L12 1Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Seided</div>
+        <div class="brand-sub">100% Buyer-Side</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="Seided%20Landing%20Page.html">Home</a>
+      <a href="Seided%20About%20Company.html">About Company</a>
+      <a href="Seided%20About%20Me.html">About Me</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Deal Breakdown</div>
+        <h1>Seided Property Report</h1>
+        <p class="hero-sub">A buyer-side report with pricing context, monthly cost reality, red flags, and negotiation guidance.</p>
+        <div class="demo-note">Demo notice: this report is a preview artifact and not yet a full production-grade underwriting product.</div>
+        <div id="checkout-banner" class="status-banner">Demo checkout completed. This preview report has been unlocked.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-row">
+          <div class="hero-label">Report Source</div>
+          <div id="meta-source" class="hero-value">Sample</div>
+        </div>
+        <div class="hero-row">
+          <div class="hero-label">Generated</div>
+          <div id="meta-generated" class="hero-value">--</div>
+        </div>
+        <div class="hero-row">
+          <div class="hero-label">Report ID</div>
+          <div id="meta-report-id" class="hero-value">--</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <section class="section">
+    <div class="section-label">Property</div>
+    <h2 id="property-address">--</h2>
+    <p class="muted" id="property-meta">--</p>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-label">Listing Price</div><div class="metric-value" id="metric-price">--</div></div>
+        <div class="metric"><div class="metric-label">Price vs Market</div><div class="metric-value" id="metric-price-vs">--</div></div>
+        <div class="metric"><div class="metric-label">Neighborhood Trend</div><div class="metric-value" id="metric-trend">--</div></div>
+        <div class="metric"><div class="metric-label">Rental Estimate</div><div class="metric-value" id="metric-rent">--</div></div>
+      </div>
+      <div>
+        <div class="section-label">Verdict</div>
+        <div class="verdict">
+          <div id="verdict-head" class="verdict-head" style="background:var(--orange)">VERDICT: NEGOTIATE</div>
+          <div id="verdict-body" class="verdict-body">--</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Monthly Cost</div>
+    <h2>What this home really costs per month</h2>
+    <div id="cost-table" class="cost-table"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Risk & Strategy</div>
+    <h2>Red flags and negotiation plan</h2>
+    <div class="grid-2">
+      <div>
+        <div class="muted">Flags to watch</div>
+        <div id="flag-list" class="flag-list"></div>
+      </div>
+      <div>
+        <div class="muted">Suggested negotiation steps</div>
+        <div id="strategy-list" class="strategy-list"></div>
+      </div>
+    </div>
+    <div class="cta-band">
+      <div>
+        <div style="font-size:18px; font-weight:800; margin-bottom:4px">Bottom line</div>
+        <div id="bottom-line" style="color:#C3D4E5">--</div>
+      </div>
+      <a class="cta-button" href="Seided%20Landing%20Page.html">Run New Analysis</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Seided. Demo report preview in active development.</div>
+</footer>
+
+<script>
+const API_BASE = window.SEIDED_API_BASE || ((window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? "http://127.0.0.1:63932" : window.location.origin);
+
+const FALLBACK_REPORT = {
+  report_id: "fallback-sample",
+  generated_at: new Date().toISOString(),
+  property: {
+    address: "412 Magnolia Drive, Auburn, AL 36830",
+    listing_price_formatted: "$349,000",
+    property_type: "Single Family",
+    beds: 3,
+    baths: 2,
+    sqft: 1820,
+    year_built: 2007,
+    days_on_market: 14
+  },
+  monthly_costs: {
+    total_monthly_formatted: "$2,390/mo",
+    breakdown: [
+      { label: "Principal & Interest (6.8%, 30yr)", amount_formatted: "$1,834" },
+      { label: "Property Taxes (est.)", amount_formatted: "$292" },
+      { label: "Homeowner's Insurance (est.)", amount_formatted: "$118" },
+      { label: "HOA Fees", amount_formatted: "$0" },
+      { label: "PMI (5% down)", amount_formatted: "$146" }
+    ]
+  },
+  quick_price_check: {
+    price_vs_market: "Overpriced by ~6%",
+    neighborhood_trend: "Appreciating",
+  },
+  rental_estimate: "$1,900-$2,100/mo",
+  full_analysis: {
+    verdict: "NEGOTIATE",
+    verdict_explanation: "A good home with real upside if purchased at the right number and with seller concessions.",
+    red_flags: [
+      { severity: "red", text: "Listed above recent comp range." },
+      { severity: "yellow", text: "Aging roof likely needs budget planning." },
+      { severity: "green", text: "HVAC recently updated." }
+    ],
+    negotiation_strategy: [
+      "Open below ask and anchor to recent comp evidence.",
+      "Request closing-cost support from the seller.",
+      "Set a hard walk-away number and hold it."
+    ],
+    bottom_line: "This can be a strong buy if negotiated. Do not pay full ask without concessions."
+  }
+};
+
+function toText(value, fallback = "--") {
+  if (value === null || value === undefined || value === "") return fallback;
+  return String(value);
+}
+
+function verdictColor(verdict) {
+  const v = String(verdict || "").toUpperCase();
+  if (v === "BUY") return "var(--green)";
+  if (v === "WALK AWAY") return "var(--red)";
+  return "var(--orange)";
+}
+
+function flagClass(severity) {
+  const s = String(severity || "").toLowerCase();
+  if (s === "red") return "red";
+  if (s === "green") return "green";
+  return "yellow";
+}
+
+function mapAnalysisResponseToReport(lastAnalysis) {
+  const response = lastAnalysis && lastAnalysis.response ? lastAnalysis.response : {};
+  return {
+    report_id: "live-" + Date.now(),
+    generated_at: lastAnalysis && lastAnalysis.saved_at ? lastAnalysis.saved_at : new Date().toISOString(),
+    property: response.property || {},
+    monthly_costs: response.monthly_costs || {},
+    quick_price_check: response.quick_price_check || {},
+    rental_estimate: response.rental_estimate,
+    full_analysis: response.full_analysis || {},
+  };
+}
+
+function renderReport(report, sourceLabel) {
+  const property = report.property || {};
+  const monthly = report.monthly_costs || {};
+  const full = report.full_analysis || {};
+  const quick = report.quick_price_check || {};
+
+  document.getElementById("meta-source").textContent = sourceLabel;
+  document.getElementById("meta-generated").textContent = new Date(report.generated_at || Date.now()).toLocaleString();
+  document.getElementById("meta-report-id").textContent = toText(report.report_id, "n/a");
+
+  document.getElementById("property-address").textContent = toText(property.address, "Address unavailable");
+  const meta = `${toText(property.property_type, "Residential")} · ${toText(property.beds, "?")}bd/${toText(property.baths, "?")}ba · ${toText(property.sqft, "N/A")} sqft · Built ${toText(property.year_built, "N/A")}`;
+  document.getElementById("property-meta").textContent = meta;
+  document.getElementById("metric-price").textContent = toText(property.listing_price_formatted, "N/A");
+  document.getElementById("metric-price-vs").textContent = toText(quick.price_vs_market, "N/A");
+  document.getElementById("metric-trend").textContent = toText(quick.neighborhood_trend, "N/A");
+  document.getElementById("metric-rent").textContent = toText(report.rental_estimate, "N/A");
+
+  const verdict = toText(full.verdict, "NEGOTIATE");
+  const verdictHead = document.getElementById("verdict-head");
+  verdictHead.textContent = `VERDICT: ${verdict}`;
+  verdictHead.style.background = verdictColor(verdict);
+  document.getElementById("verdict-body").textContent = toText(full.verdict_explanation, "No verdict explanation available.");
+
+  const costTable = document.getElementById("cost-table");
+  costTable.innerHTML = "";
+  const breakdown = Array.isArray(monthly.breakdown) ? monthly.breakdown : [];
+  if (!breakdown.length) {
+    costTable.innerHTML = '<div class="cost-row"><div class="cost-label">No cost breakdown available</div><div class="cost-value">--</div></div>';
+  } else {
+    breakdown.forEach(row => {
+      const el = document.createElement("div");
+      el.className = "cost-row";
+      el.innerHTML = `<div class="cost-label">${toText(row.label, "Item")}</div><div class="cost-value">${toText(row.amount_formatted, "--")}</div>`;
+      costTable.appendChild(el);
+    });
+    const total = document.createElement("div");
+    total.className = "cost-row total";
+    total.innerHTML = `<div class="cost-label">Total Estimated Monthly</div><div class="cost-value">${toText(monthly.total_monthly_formatted, "--")}</div>`;
+    costTable.appendChild(total);
+  }
+
+  const flagsEl = document.getElementById("flag-list");
+  flagsEl.innerHTML = "";
+  const flags = Array.isArray(full.red_flags) ? full.red_flags : [];
+  if (!flags.length) {
+    flagsEl.innerHTML = '<div class="flag-item yellow">No risk flags returned.</div>';
+  } else {
+    flags.forEach(flag => {
+      const el = document.createElement("div");
+      el.className = "flag-item " + flagClass(flag.severity);
+      el.textContent = `${toText(flag.text, "Flag unavailable")}`;
+      flagsEl.appendChild(el);
+    });
+  }
+
+  const strategyEl = document.getElementById("strategy-list");
+  strategyEl.innerHTML = "";
+  const strategy = Array.isArray(full.negotiation_strategy) ? full.negotiation_strategy : [];
+  if (!strategy.length) {
+    strategyEl.innerHTML = '<div class="strategy-item">No negotiation strategy returned.</div>';
+  } else {
+    strategy.forEach((step, idx) => {
+      const el = document.createElement("div");
+      el.className = "strategy-item";
+      el.textContent = `${idx + 1}. ${step}`;
+      strategyEl.appendChild(el);
+    });
+  }
+
+  document.getElementById("bottom-line").textContent = toText(full.bottom_line, "No bottom-line summary returned.");
+}
+
+async function loadReport() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("checkout") === "success") {
+    document.getElementById("checkout-banner").classList.add("show");
+  }
+
+  const local = localStorage.getItem("seided_last_analysis");
+  if (local) {
+    try {
+      const parsed = JSON.parse(local);
+      if (parsed && parsed.response) {
+        renderReport(mapAnalysisResponseToReport(parsed), "Last Live Analysis");
+        return;
+      }
+    } catch (_) {}
+  }
+
+  try {
+    const response = await fetch(`${API_BASE}/api/reports/sample`);
+    const data = await response.json();
+    if (response.ok) {
+      renderReport(data, "API Sample");
+      return;
+    }
+  } catch (_) {}
+
+  renderReport(FALLBACK_REPORT, "Built-in Fallback");
+}
+
+fetch(`${API_BASE}/api/track`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ event: "sample_report_viewed", properties: { page: "sample_report" } })
+}).catch(() => undefined);
+
+loadReport();
+</script>
+</body>
+</html>

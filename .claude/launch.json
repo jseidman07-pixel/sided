@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "seided-api",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["/tmp/seided-api/start.sh"],
+      "port": 5000,
+      "autoPort": true
+    }
+  ]
+}

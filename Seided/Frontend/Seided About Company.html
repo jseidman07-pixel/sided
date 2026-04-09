@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Company | Seided</title>
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-deep: #0D1F3C;
+    --gold: #C8A84B;
+    --gold-light: #E2C67A;
+    --text: #1A2A3A;
+    --muted: #5D738F;
+    --bg: #F4F7FC;
+    --line: #DCE6F2;
+    --green: #1E7D34;
+    --orange: #C46A00;
+    --red: #B83030;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 72%);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 64px;
+    background: var(--navy-deep);
+    border-bottom: 1px solid rgba(200, 168, 75, 0.22);
+    z-index: 10;
+  }
+
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-title { color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand-sub { color: #7D98B7; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: -2px; }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    color: #8CAAC7;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover { color: #FFFFFF; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .hero {
+    padding: 122px 0 72px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(ellipse 58% 65% at 88% 10%, rgba(200,168,75,0.23) 0%, transparent 64%),
+      linear-gradient(120deg, #0D1F3C 0%, #162F55 48%, #1B3A6B 100%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 30px;
+    align-items: end;
+  }
+
+  .eyebrow {
+    color: var(--gold-light);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.06;
+    letter-spacing: -0.9px;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    color: #AFC3D8;
+    font-size: 18px;
+    max-width: 600px;
+  }
+  .hero-demo-note {
+    max-width: 620px;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(200,168,75,0.45);
+    background: rgba(200,168,75,0.14);
+    color: #E2D5AF;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .hero-metrics {
+    display: grid;
+    gap: 12px;
+    border: 1px solid rgba(200,168,75,0.36);
+    border-radius: 16px;
+    padding: 18px;
+    background: rgba(255,255,255,0.05);
+    animation: reveal-up 0.8s ease;
+  }
+
+  .metric {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .metric-label { color: #9FB8D3; font-size: 13px; }
+  .metric-value { color: #FFFFFF; font-size: 14px; font-weight: 700; text-align: right; }
+
+  .section {
+    padding: 70px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    color: var(--navy);
+    font-size: clamp(30px, 4.3vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    max-width: 860px;
+  }
+
+  .section-copy {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 800px;
+  }
+
+  .grid-2 {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .mini-block {
+    border-top: 3px solid var(--gold);
+    padding-top: 14px;
+  }
+
+  .mini-block h3 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .mini-block p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .process {
+    margin-top: 30px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .process-row {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 18px;
+    align-items: start;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 13px;
+  }
+
+  .process-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+  }
+
+  .process-row h3 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  .process-row p { color: var(--muted); }
+
+  .value-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .value {
+    border-top: 3px solid var(--gold);
+    padding-top: 14px;
+  }
+
+  .value h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+
+  .value p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .band {
+    padding: 56px 0 84px;
+  }
+
+  .band-panel {
+    border-radius: 18px;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .band-panel h3 {
+    font-size: 30px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .band-panel p { color: #AFC3D8; }
+
+  .band-btn {
+    background: var(--gold);
+    color: #FFFFFF;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 20px;
+  }
+
+  .band-btn:hover { background: var(--gold-light); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    color: #6E88A7;
+    font-size: 13px;
+    padding: 20px 0 34px;
+  }
+
+  @keyframes reveal-up {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @media (max-width: 920px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="Seided%20Landing%20Page.html">
+      <div class="mark">
+        <svg viewBox="0 0 24 20" width="18" height="16" fill="none">
+          <path d="M12 1L23 19H1L12 1Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Seided</div>
+        <div class="brand-sub">100% Buyer-Side</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="Seided%20Landing%20Page.html">Home</a>
+      <a href="Seided%20About%20Me.html">About Me</a>
+      <a href="Seided%20Sample%20Report.html">Sample Report</a>
+      <a href="mailto:hello@seided.ai">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">About Seided</div>
+        <h1>AI buyer intelligence with no commission conflict.</h1>
+        <p class="lead">
+          Seided gives home buyers independent analysis from a single address or Zillow URL:
+          true monthly cost, market context, risk flags, and a direct recommendation.
+        </p>
+        <div class="hero-demo-note">
+          Demo notice: this company site reflects an in-development product preview and does not represent a fully launched production platform.
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-label">Core Verdicts</div>
+          <div class="metric-value">Buy, Negotiate, Walk Away</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Primary User</div>
+          <div class="metric-value">Home buyers</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Business Model</div>
+          <div class="metric-value">One-time analysis fee</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Positioning</div>
+          <div class="metric-value">Independent and buyer-side only</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Mission</div>
+      <h2>Help buyers make stronger decisions on the biggest purchase of their lives.</h2>
+      <p class="section-copy">
+        Most people buy homes with fragmented information and advice tied to transaction incentives. Seided gives a single, clear decision layer so buyers can move with confidence or walk away when the numbers do not hold up.
+      </p>
+      <div class="grid-2">
+        <div class="mini-block">
+          <h3>What we are building</h3>
+          <p>A practical advisor that turns listing data and market context into action: where to offer, what to ask for, and when to pass.</p>
+        </div>
+        <div class="mini-block">
+          <h3>What we are not</h3>
+          <p>We are not a brokerage and we do not route buyers to agents for referral revenue. The product is built to protect the buyer's outcome first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2>One input, one recommendation, backed by numbers.</h2>
+      <div class="process">
+        <div class="process-row">
+          <div class="num">1</div>
+          <div>
+            <h3>Property intake</h3>
+            <p>Buyer pastes an address or listing URL. Seided normalizes listing details and extracts available property attributes.</p>
+          </div>
+        </div>
+        <div class="process-row">
+          <div class="num">2</div>
+          <div>
+            <h3>Cost and market modeling</h3>
+            <p>We estimate monthly carrying cost, benchmark pricing context, and identify leverage points in current market conditions.</p>
+          </div>
+        </div>
+        <div class="process-row">
+          <div class="num">3</div>
+          <div>
+            <h3>Risk and opportunity scan</h3>
+            <p>Seided surfaces likely concerns and genuine positives so the buyer can decide with full context, not just headline price.</p>
+          </div>
+        </div>
+        <div class="process-row">
+          <div class="num">4</div>
+          <div>
+            <h3>Actionable recommendation</h3>
+            <p>The buyer gets a direct verdict with negotiation strategy, suggested offer framing, and a walk-away threshold.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Company Values</div>
+      <h2>Built to be useful under pressure.</h2>
+      <div class="value-grid">
+        <div class="value">
+          <h3>Clarity</h3>
+          <p>We avoid vague advice. Every output should be understandable in one read and defensible in negotiation.</p>
+        </div>
+        <div class="value">
+          <h3>Independence</h3>
+          <p>Our recommendations are not influenced by commission economics. Buyer trust is the product.</p>
+        </div>
+        <div class="value">
+          <h3>Rigor</h3>
+          <p>Recommendations must connect to measurable factors like costs, local pricing, and observable risk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="band-panel">
+        <div>
+          <h3>See Seided in action</h3>
+          <p>Run a property through the workflow and review the recommendation structure live.</p>
+        </div>
+        <a class="band-btn" href="Seided%20Landing%20Page.html">Start Analysis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Seided. Demo preview in active development.</div>
+</footer>
+</body>
+</html>

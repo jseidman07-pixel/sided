@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Local secrets for Seided API
+seided-api/.env
+seided-api/.env1
+seided-api/.env.local
+seided-api/.env.*
+!seided-api/.env.example
+
+# Runtime data/log files
+seided-api/data/

@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: seided-api
+    env: python
+    rootDir: seided-api
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PROPERTY_DATA_PROVIDER
+        value: auto
+      - key: RENTCAST_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_WAITLIST_TABLE
+        value: waitlist_leads
+      - key: SUPABASE_ANALYTICS_TABLE
+        value: analytics_events
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PRICE_ID_PRO
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: ANALYTICS_ENABLED
+        value: true
