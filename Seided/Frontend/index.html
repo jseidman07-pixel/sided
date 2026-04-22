@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seided — The AI That's 100% On Your Side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #111827;
+  background: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+:root {
+  --ink:          #111827;
+  --body:         #374151;
+  --muted:        #6B7280;
+  --faint:        #9CA3AF;
+  --border:       #E5E7EB;
+  --border-mid:   #D1D5DB;
+  --surface:      #F9FAFB;
+  --surface-2:    #F3F4F6;
+  --white:        #FFFFFF;
+  --gold:         #C8A84B;
+  --gold-dark:    #A8872E;
+  --gold-bg:      #FFFBF0;
+  --gold-border:  #EDD96A;
+  --navy:         #1B3A6B;
+  --navy-deep:    #0D1F3C;
+  --green:        #059669;
+  --green-bg:     #ECFDF5;
+  --green-border: #6EE7B7;
+  --orange:       #D97706;
+  --orange-bg:    #FFFBEB;
+  --orange-border:#FCD34D;
+  --red:          #DC2626;
+  --red-bg:       #FEF2F2;
+  --red-border:   #FCA5A5;
+  --r:            10px;
+  --r-lg:         16px;
+  --r-xl:         24px;
+  --sh-sm:        0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --sh-md:        0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --sh-lg:        0 12px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+  --sh-xl:        0 24px 64px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.07);
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+/* ── NAV ──────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 68px;
+  display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-mark { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.nav-mark svg { width: 28px; height: 24px; }
+.nav-wordmark { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: #fff;
+  font-size: 13px; font-weight: 600;
+  padding: 9px 20px; border-radius: 8px;
+  border: none; cursor: pointer;
+  transition: opacity .15s;
+  letter-spacing: -0.1px;
+  font-family: inherit;
+}
+.nav-cta:hover { opacity: 0.8; }
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero {
+  padding: 148px 0 96px;
+  background: var(--white);
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 560px;
+  background: linear-gradient(180deg, #F8FAFF 0%, transparent 100%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 22px;
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.07;
+  letter-spacing: -2.5px;
+  margin-bottom: 22px;
+}
+h1 .accent { color: var(--gold); }
+.hero-desc {
+  font-size: 17px; color: var(--muted);
+  line-height: 1.78; max-width: 460px; margin-bottom: 32px;
+}
+.hero-desc strong { color: var(--body); font-weight: 600; }
+
+.hero-form {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--sh-md);
+}
+.hero-form-label {
+  display: block;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 10px;
+}
+.hero-input-row { display: flex; gap: 8px; }
+.hero-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 14px; color: var(--ink); font-family: inherit;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+  min-height: 46px;
+}
+.hero-input::placeholder { color: var(--faint); }
+.hero-input:focus {
+  border-color: var(--gold); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(200,168,75,0.12);
+}
+.hero-input.error { border-color: var(--red); background: var(--red-bg); }
+.hero-tier {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 10px;
+  font-size: 13px; color: var(--ink); font-family: inherit;
+  outline: none; min-width: 155px; min-height: 46px;
+  appearance: none; cursor: pointer;
+}
+.hero-btn {
+  background: var(--gold); color: #fff;
+  font-size: 14px; font-weight: 700;
+  border: none; border-radius: var(--r);
+  padding: 12px 18px;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s;
+  min-height: 46px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: inherit;
+}
+.hero-btn:hover { background: var(--gold-dark); }
+.hero-btn[disabled] { cursor: wait; opacity: 0.8; }
+.hero-spinner {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  display: none;
+  animation: spin .7s linear infinite;
+}
+.hero-btn.loading .hero-spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-status { min-height: 18px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.hero-status.loading { color: var(--gold); }
+.hero-status.success { color: var(--green); }
+.hero-status.error   { color: var(--red); }
+.hero-error { min-height: 18px; margin-top: 8px; color: var(--red); font-size: 13px; font-weight: 500; }
+.demo-note {
+  margin-top: 10px; font-size: 12px; color: var(--faint);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; line-height: 1.5;
+}
+.pricing-demo-note { margin-top: 16px; font-size: 13px; color: var(--faint); }
+
+.hero-trust { display: flex; gap: 20px; flex-wrap: wrap; }
+.hero-trust-item {
+  display: flex; align-items: center; gap: 7px;
+  color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.trust-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold-bg); border: 1px solid var(--gold-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 10px; font-weight: 800; flex-shrink: 0;
+}
+
+/* ── HERO CARD ────────────────────────────────────────── */
+.hero-card {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-xl);
+  overflow: hidden;
+}
+.hc-header {
+  background: var(--ink); padding: 13px 18px;
+  display: flex; align-items: center; gap: 7px;
+}
+.hc-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hc-url { color: rgba(255,255,255,0.3); font-size: 11px; font-family: 'SF Mono','Fira Mono',monospace; margin-left: 6px; }
+.hc-body { padding: 20px; }
+.hc-address { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.hc-meta { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+.verdict-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 2px solid transparent;
+  font-size: 17px; font-weight: 900;
+  padding: 12px 16px; border-radius: var(--r-lg);
+  margin-bottom: 16px; letter-spacing: -0.3px; width: 100%;
+}
+.hc-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.hc-stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 10px 12px;
+}
+.hc-stat-label { font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; font-weight: 500; }
+.hc-stat-val { font-size: 14px; font-weight: 700; color: var(--ink); }
+.hc-flags { display: grid; gap: 7px; }
+.hc-flag {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 12px; color: var(--body); line-height: 1.45;
+  padding: 9px 11px; border-radius: var(--r); border: 1px solid;
+}
+.hc-flag.red    { background: var(--red-bg);    border-color: var(--red-border); }
+.hc-flag.orange { background: var(--orange-bg); border-color: var(--orange-border); }
+.hc-flag.green  { background: var(--green-bg);  border-color: var(--green-border); }
+.hc-flag-icon {
+  width: 18px; height: 18px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+.hc-flag.red    .hc-flag-icon { background: rgba(220,38,38,0.1);  color: var(--red); }
+.hc-flag.orange .hc-flag-icon { background: rgba(217,119,6,0.1);  color: var(--orange); }
+.hc-flag.green  .hc-flag-icon { background: rgba(5,150,105,0.12); color: var(--green); }
+.hc-flag-text strong { display: block; font-size: 11px; font-weight: 700; margin-bottom: 1px; }
+.hc-lock {
+  margin-top: 12px; padding: 13px 16px;
+  background: var(--ink); border-radius: var(--r);
+  display: flex; align-items: center; gap: 12px;
+}
+.hc-lock-text { color: #fff; font-size: 13px; font-weight: 600; }
+.hc-lock-sub   { color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 1px; }
+.hc-unlock {
+  margin-left: auto; background: var(--gold); color: #fff;
+  border: none; border-radius: 7px; padding: 7px 13px;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  font-family: inherit;
+}
+.hc-unlock[disabled] { cursor: default; opacity: 0.9; }
+
+/* ── STATS BAR ────────────────────────────────────────── */
+.stats-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0;
+}
+.stats-inner {
+  display: flex; justify-content: center; align-items: stretch;
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; padding: 4px 52px; border-right: 1px solid var(--border); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-size: 28px; font-weight: 900; color: var(--ink); letter-spacing: -1px; line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 5px; }
+
+/* ── SHARED SECTION ───────────────────────────────────── */
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 900; color: var(--ink);
+  line-height: 1.1; letter-spacing: -1.8px; margin-bottom: 16px;
+}
+.section-desc { font-size: 17px; color: var(--muted); max-width: 520px; line-height: 1.72; }
+
+/* ── HOW IT WORKS ─────────────────────────────────────── */
+.how { padding: 96px 0; background: var(--white); }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 52px; }
+.step {
+  padding: 30px 26px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: border-color .2s, box-shadow .2s;
+  position: relative;
+}
+.step:hover { border-color: var(--gold-border); box-shadow: var(--sh-md); }
+.step-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--gold-bg); border: 1.5px solid var(--gold-border);
+  color: var(--gold); font-size: 15px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.step h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.3px; }
+.step p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.step-connector { position: absolute; top: 44px; right: -14px; z-index: 2; color: var(--border-mid); font-size: 16px; }
+
+/* ── VERDICT TYPES ────────────────────────────────────── */
+.verdicts { padding: 96px 0; background: var(--surface); }
+.verdict-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 48px; }
+.verdict-card {
+  background: var(--white); border-radius: var(--r-lg);
+  overflow: hidden; border: 1.5px solid var(--border);
+  box-shadow: var(--sh-sm);
+  transition: box-shadow .2s, transform .2s;
+}
+.verdict-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+.vc-header { padding: 20px 22px 16px; border-bottom: 1px solid; display: flex; align-items: center; gap: 10px; }
+.vc-icon  { font-size: 20px; }
+.vc-label { font-size: 15px; font-weight: 900; letter-spacing: -0.3px; }
+.vc-body  { padding: 18px 22px; }
+.vc-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.vc-example {
+  margin-top: 14px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); font-size: 13px; color: var(--body);
+  font-style: italic; line-height: 1.6;
+}
+
+/* ── WHY SEIDED ───────────────────────────────────────── */
+.why { padding: 96px 0; background: var(--navy-deep); position: relative; overflow: hidden; }
+.why .section-eyebrow { color: var(--gold); }
+.why h2 { color: #fff; }
+.why .section-desc { color: rgba(255,255,255,0.45); }
+.why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 48px; position: relative; z-index: 2; }
+.why-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg); padding: 26px;
+  transition: border-color .2s, background .2s;
+}
+.why-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(200,168,75,0.25); }
+.why-icon { font-size: 22px; margin-bottom: 12px; }
+.why-card h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: -0.2px; }
+.why-card p  { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+.why-vs {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+  align-items: center; margin-top: 56px; position: relative; z-index: 2;
+}
+.vs-col h4 { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+.vs-them h4 { color: rgba(255,255,255,0.2); }
+.vs-us   h4 { color: var(--gold); text-align: right; }
+.vs-item { font-size: 13px; padding: 9px 13px; border-radius: 8px; margin-bottom: 7px; font-weight: 500; }
+.vs-them .vs-item { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.22); }
+.vs-us   .vs-item { background: rgba(200,168,75,0.08); color: rgba(255,255,255,0.7); text-align: right; }
+.vs-label { font-size: 20px; font-weight: 900; color: rgba(255,255,255,0.1); text-align: center; }
+
+/* ── PRICING ──────────────────────────────────────────── */
+.pricing { padding: 96px 0; background: var(--white); }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 740px; margin: 48px auto 0; }
+.price-card { border-radius: var(--r-lg); padding: 34px 30px; border: 1.5px solid var(--border); background: var(--white); }
+.price-card.featured {
+  background: var(--navy-deep); border-color: transparent;
+  position: relative; box-shadow: var(--sh-lg);
+}
+.featured-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: #fff; font-size: 10px; font-weight: 800;
+  padding: 3px 14px; border-radius: 20px; letter-spacing: 1.5px;
+  white-space: nowrap; text-transform: uppercase;
+}
+.price-tier { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; color: var(--muted); }
+.price-card.featured .price-tier { color: var(--gold); }
+.price-amount { font-size: 50px; font-weight: 900; line-height: 1; margin-bottom: 6px; letter-spacing: -2px; color: var(--ink); }
+.price-card.featured .price-amount { color: #fff; }
+.price-note { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.price-card.featured .price-note { color: rgba(255,255,255,0.4); }
+.price-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 30px; }
+.price-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--body); }
+.price-card.featured .price-feature { color: rgba(255,255,255,0.7); }
+.price-check { color: var(--green); font-weight: 700; flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+.price-card.featured .price-check { color: var(--gold); }
+.price-cta {
+  width: 100%; padding: 14px; border-radius: var(--r);
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  border: 1.5px solid var(--border); transition: all .15s;
+  letter-spacing: -0.2px; font-family: inherit;
+}
+.price-card .price-cta { background: var(--surface); color: var(--ink); }
+.price-card .price-cta:hover { background: var(--surface-2); }
+.price-card.featured .price-cta { background: var(--gold); color: #fff; border-color: transparent; }
+.price-card.featured .price-cta:hover { background: var(--gold-dark); }
+
+/* ── WAITLIST ─────────────────────────────────────────── */
+.waitlist { padding: 100px 0; background: var(--ink); text-align: center; }
+.waitlist .section-eyebrow { color: var(--gold); }
+.waitlist h2 { color: #fff; margin-bottom: 14px; }
+.waitlist .section-desc { color: rgba(255,255,255,0.45); margin: 0 auto 38px; }
+.wl-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 14px; }
+.wl-input {
+  flex: 1; padding: 14px 16px; border-radius: var(--r);
+  background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.1);
+  color: #fff; font-size: 15px; font-family: inherit;
+  outline: none; transition: border-color .15s;
+}
+.wl-input::placeholder { color: rgba(255,255,255,0.22); }
+.wl-input:focus { border-color: var(--gold); }
+.wl-btn {
+  background: var(--gold); color: #fff; font-size: 15px; font-weight: 700;
+  border: none; border-radius: var(--r); padding: 14px 22px;
+  cursor: pointer; white-space: nowrap; transition: background .15s;
+  font-family: inherit;
+}
+.wl-btn:hover { background: var(--gold-dark); }
+.wl-sub { color: rgba(255,255,255,0.22); font-size: 13px; }
+.success-msg {
+  display: none; text-align: center; padding: 16px 24px;
+  background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.25);
+  border-radius: var(--r-lg); max-width: 440px; margin: 0 auto;
+  color: var(--gold); font-size: 15px; font-weight: 600;
+}
+
+/* ── FOOTER ───────────────────────────────────────────── */
+footer { background: var(--white); border-top: 1px solid var(--border); padding: 32px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-wordmark { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+.footer-tagline { font-size: 10px; color: var(--faint); margin-top: 1px; letter-spacing: 1px; text-transform: uppercase; }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { color: var(--faint); font-size: 13px; transition: color .15s; }
+.footer-links a:hover { color: var(--muted); }
+.footer-copy { color: var(--faint); font-size: 12px; }
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-input-row { flex-direction: column; }
+  .hero-tier, .hero-btn { width: 100%; }
+  .steps { grid-template-columns: 1fr; }
+  .step-connector { display: none; }
+  .verdict-cards { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-vs { grid-template-columns: 1fr; }
+  .vs-label { display: none; }
+  .nav-links { display: none; }
+  .stats-inner { flex-wrap: wrap; }
+  .stat-item { border-right: none; padding: 10px 28px; }
+}
+@media (max-width: 620px) {
+  .hero { padding: 120px 0 72px; }
+  .container, .nav-inner { padding: 0 20px; }
+  h1 { letter-spacing: -1.5px; }
+  .hc-stat-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-mark">
+        <svg viewBox="0 0 28 24" fill="none">
+          <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="nav-wordmark">Seided</div>
+    </div>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#why">Why Seided</a>
+      <a href="#pricing">Pricing</a>
+      <a href="Seided%20Sample%20Report.html">Sample Report</a>
+      <a href="Seided%20Methodology.html">Methodology</a>
+      <a href="Seided%20About%20Company.html">About</a>
+      <a href="Seided%20About%20Me.html">About Me</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('wl-email').focus(); document.querySelector('.waitlist').scrollIntoView({behavior:'smooth'})">
+      Join Waitlist
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          AI-Powered Real Estate Intelligence
+        </div>
+        <h1>The AI that's<br><span class="accent">100% on your side.</span></h1>
+        <p class="hero-desc">
+          Paste any Zillow link. Seided tells you if the price is <strong>fair</strong>,
+          what it'll <strong>really cost</strong>, and whether to
+          <strong>buy, negotiate, or walk</strong> — with zero conflict of interest.
+        </p>
+        <div class="hero-form">
+          <label class="hero-form-label" for="analyze-input">Paste a Zillow link or Auburn, AL address</label>
+          <div class="hero-input-row">
+            <input id="analyze-input" class="hero-input" type="text" placeholder="zillow.com/homedetails/... or 123 Main St, Auburn AL" />
+            <select id="analyze-tier" class="hero-tier" aria-label="Analysis tier">
+              <option value="pro" selected>Pro — Verdict + Strategy</option>
+              <option value="free">Free — Quick Check</option>
+            </select>
+            <button id="analyze-btn" class="hero-btn" type="button">
+              <span class="hero-spinner" aria-hidden="true"></span>
+              <span id="analyze-btn-label">Analyze →</span>
+            </button>
+          </div>
+          <div id="analyze-error" class="hero-error" aria-live="polite"></div>
+          <div id="analyze-status" class="hero-status" aria-live="polite"></div>
+          <div class="demo-note">Demo mode: analyses are preview workflows, not yet a full production deployment.</div>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><span class="trust-check">✓</span> No agent relationships</div>
+          <div class="hero-trust-item"><span class="trust-check">✓</span> Real comp data</div>
+          <div class="hero-trust-item"><span class="trust-check">✓</span> Plain English verdict</div>
+        </div>
+      </div>
+
+      <!-- Mock Report Card -->
+      <div class="hero-card">
+        <div class="hc-header">
+          <div class="hc-dot" style="background:#ff5f57"></div>
+          <div class="hc-dot" style="background:#febc2e"></div>
+          <div class="hc-dot" style="background:#28c840"></div>
+          <span class="hc-url">seided.ai/analyze</span>
+        </div>
+        <div class="hc-body">
+          <div id="result-address" class="hc-address">412 Magnolia Drive, Auburn, AL</div>
+          <div id="result-meta" class="hc-meta">$349,000 · 3bd / 2ba · 1,820 sq ft · Listed 14 days ago</div>
+          <div id="result-verdict" class="verdict-pill" style="background:#FFFBEB;border-color:#D97706;color:#D97706;">⚡ VERDICT: NEGOTIATE</div>
+          <div class="hc-stat-row">
+            <div class="hc-stat">
+              <div class="hc-stat-label">True Monthly Cost</div>
+              <div id="result-monthly-cost" class="hc-stat-val">$2,390 / mo</div>
+            </div>
+            <div class="hc-stat">
+              <div class="hc-stat-label">Price vs. Market</div>
+              <div id="result-price-vs" class="hc-stat-val" style="color:#D97706">+6% over</div>
+            </div>
+            <div class="hc-stat">
+              <div class="hc-stat-label">Recommended Offer</div>
+              <div id="result-offer" class="hc-stat-val" style="color:#059669">$329,000</div>
+            </div>
+            <div class="hc-stat">
+              <div class="hc-stat-label">Neighborhood Trend</div>
+              <div id="result-trend" class="hc-stat-val" style="color:#059669">Appreciating ↑</div>
+            </div>
+          </div>
+          <div id="result-flags" class="hc-flags">
+            <div class="hc-flag red"><span class="hc-flag-icon">!</span><div class="hc-flag-text"><strong>Price risk</strong>Listed 6% above highest comp in the last 90 days.</div></div>
+            <div class="hc-flag orange"><span class="hc-flag-icon">!</span><div class="hc-flag-text"><strong>Capex watch</strong>Original 2007 roof — budget $8–12k for replacement.</div></div>
+            <div class="hc-flag green"><span class="hc-flag-icon">✓</span><div class="hc-flag-text"><strong>Helpful offset</strong>New HVAC 2023. Strong Auburn City Schools rating.</div></div>
+          </div>
+          <div class="hc-lock">
+            <div>
+              <div id="result-negotiation-title" class="hc-lock-text">🔒 Negotiation Strategy Locked</div>
+              <div id="result-negotiation-sub" class="hc-lock-sub">Full report · Red flags · PDF export</div>
+            </div>
+            <button id="result-negotiation-cta" class="hc-unlock" type="button">Unlock $29</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Agent commissions to us</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">90-day</div>
+        <div class="stat-label">Comp data per analysis</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3 min</div>
+        <div class="stat-label">Link to full verdict</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$29</div>
+        <div class="stat-label">One-time. No subscription.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-eyebrow">How It Works</div>
+    <h2>A full analysis in<br>three steps.</h2>
+    <p class="section-desc">No spreadsheets. No reading between the lines of an agent's advice. Just a clear answer.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-connector">→</div>
+        <div class="step-num">1</div>
+        <h3>Paste a Zillow link</h3>
+        <p>Drop any Zillow URL or type an address. Seided pulls listing data, square footage, history, and days on market automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-connector">→</div>
+        <div class="step-num">2</div>
+        <h3>We run the numbers</h3>
+        <p>Seided pulls comparable sales from the last 90 days, calculates your true all-in monthly cost, scans for red flags, and benchmarks the price against the market.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>You get a verdict</h3>
+        <p>Buy, negotiate, or walk — with the exact reasoning, a suggested offer price, and a negotiation script you can use right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT TYPES -->
+<section class="verdicts">
+  <div class="container">
+    <div class="section-eyebrow">The Verdict System</div>
+    <h2>Three answers. No ambiguity.</h2>
+    <p class="section-desc">Every property gets one of three verdicts — with the reasoning to back it up.</p>
+    <div class="verdict-cards">
+      <div class="verdict-card">
+        <div class="vc-header" style="background:var(--green-bg);border-bottom-color:var(--green-border);">
+          <span class="vc-icon">✅</span>
+          <span class="vc-label" style="color:var(--green)">GOOD DEAL</span>
+        </div>
+        <div class="vc-body">
+          <p>This home is priced at or below comparable sales. The numbers work — at asking price or close to it.</p>
+          <div class="vc-example">"Priced $14,000 below the median comp. Strong school district. Move fast — this won't last."</div>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="vc-header" style="background:var(--orange-bg);border-bottom-color:var(--orange-border);">
+          <span class="vc-icon">⚡</span>
+          <span class="vc-label" style="color:var(--orange)">NEGOTIATE</span>
+        </div>
+        <div class="vc-body">
+          <p>There's a real gap between the ask and the market. You have leverage — Seided tells you exactly how to use it.</p>
+          <div class="vc-example">"Overpriced by ~6%. Come in at $329,000 with a home warranty request. Walk at $340K."</div>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="vc-header" style="background:var(--red-bg);border-bottom-color:var(--red-border);">
+          <span class="vc-icon">🚫</span>
+          <span class="vc-label" style="color:var(--red)">PASS</span>
+        </div>
+        <div class="vc-body">
+          <p>The numbers don't work. Whether it's the price, the flags, or the location trend — this one isn't worth it.</p>
+          <div class="vc-example">"23% overpriced vs. comps. Declining neighborhood values. The math doesn't recover."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SEIDED -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-eyebrow">Why Seided</div>
+    <h2>The industry is built<br>against you.</h2>
+    <p class="section-desc">Every tool you use to research a home is made by someone who profits when you buy.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏦</div>
+        <h3>Zillow makes money from agents</h3>
+        <p>Zillow's entire business model is selling your contact info to buyer's agents. Their "Zestimate" isn't built to protect you — it's built to keep you engaged.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Your agent has a conflict too</h3>
+        <p>A buyer's agent earns more when you pay more and close faster. That's a structural conflict baked into every conversation you have with them.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <h3>Seided has one client: you</h3>
+        <p>We don't sell leads. We don't have referral relationships. We don't care if you buy or walk. Our only job is giving you the truth, so you can decide.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💡</div>
+        <h3>AI that speaks plainly</h3>
+        <p>No jargon, no hedging, no "consult a professional." You get a direct answer in language you can actually use — and the reasoning to understand it.</p>
+      </div>
+    </div>
+    <div class="why-vs">
+      <div class="vs-col vs-them">
+        <h4>Everyone Else</h4>
+        <div class="vs-item">Earns from agent referrals</div>
+        <div class="vs-item">Vague "Zestimate" ranges</div>
+        <div class="vs-item">Incentivized to close deals</div>
+        <div class="vs-item">Hides real monthly costs</div>
+        <div class="vs-item">No negotiation guidance</div>
+      </div>
+      <div class="vs-label">VS</div>
+      <div class="vs-col vs-us">
+        <h4>Seided</h4>
+        <div class="vs-item">Zero agent relationships</div>
+        <div class="vs-item">Buy / Negotiate / Walk verdict</div>
+        <div class="vs-item">Incentivized to tell the truth</div>
+        <div class="vs-item">All-in monthly cost breakdown</div>
+        <div class="vs-item">Exact offer strategy included</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container" style="text-align:center">
+    <div class="section-eyebrow">Pricing</div>
+    <h2>Transparent, like everything else.</h2>
+    <p class="section-desc" style="margin:0 auto">Start free. Pay once for a full report. That's it.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amount">$0</div>
+        <div class="price-note">Always free. No account required.</div>
+        <ul class="price-features">
+          <li class="price-feature"><span class="price-check">✓</span> True monthly cost breakdown</li>
+          <li class="price-feature"><span class="price-check">✓</span> Price per sq ft vs. area average</li>
+          <li class="price-feature"><span class="price-check">✓</span> Neighborhood trend indicator</li>
+          <li class="price-feature"><span class="price-check">✓</span> Rental comp estimate</li>
+        </ul>
+        <button id="price-free-btn" class="price-cta" type="button">Get Free Analysis</button>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-tier">Full Report</div>
+        <div class="price-amount">$29</div>
+        <div class="price-note">One-time purchase per property. No subscription.</div>
+        <ul class="price-features">
+          <li class="price-feature"><span class="price-check">✓</span> Everything in Free</li>
+          <li class="price-feature"><span class="price-check">✓</span> Buy / Negotiate / Walk verdict</li>
+          <li class="price-feature"><span class="price-check">✓</span> Complete red flag analysis</li>
+          <li class="price-feature"><span class="price-check">✓</span> Exact negotiation strategy</li>
+          <li class="price-feature"><span class="price-check">✓</span> Suggested offer price</li>
+          <li class="price-feature"><span class="price-check">✓</span> Rental income potential</li>
+          <li class="price-feature"><span class="price-check">✓</span> PDF report to share or save</li>
+        </ul>
+        <button id="price-pro-btn" class="price-cta" type="button">Get Full Report</button>
+      </div>
+    </div>
+    <p class="pricing-demo-note">In-development demo. Paid checkout currently routes through a simulated preview flow.</p>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist">
+  <div class="container">
+    <div class="section-eyebrow">Early Access</div>
+    <h2>Be first to know<br>when we launch.</h2>
+    <p class="section-desc">We're building Seided right now. Drop your email and you'll be the first through the door — plus early access pricing.</p>
+    <div class="wl-form" id="wl-form">
+      <input class="wl-input" id="wl-email" type="email" placeholder="your@email.com" />
+      <button class="wl-btn" id="wl-btn" type="button">Join Waitlist</button>
+    </div>
+    <div class="success-msg" id="wl-success">
+      You're on the list. We'll be in touch before launch.
+    </div>
+    <p class="wl-sub" id="wl-sub">No spam. Unsubscribe any time.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 28 24" fill="none" width="22" height="19">
+          <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="footer-wordmark">Seided</div>
+          <div class="footer-tagline">100% Buyer-Side AI</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#how">How It Works</a>
+        <a href="#why">Why Seided</a>
+        <a href="#pricing">Pricing</a>
+        <a href="Seided%20Sample%20Report.html">Sample Report</a>
+        <a href="Seided%20Methodology.html">Methodology</a>
+        <a href="Seided%20About%20Company.html">About Company</a>
+        <a href="Seided%20About%20Me.html">About Me</a>
+        <a href="mailto:hello@seided.ai">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Seided · Demo build</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+let API_BASE = window.SEIDED_API_BASE || localStorage.getItem("seided_api_base") || ((window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? "http://127.0.0.1:63932" : window.location.origin);
+const API_CANDIDATES = Array.from(new Set([
+  API_BASE,
+  "http://127.0.0.1:63932",
+  "http://127.0.0.1:63931",
+  "http://127.0.0.1:5000",
+  "http://localhost:63932",
+  "http://localhost:63931",
+  "http://localhost:5000"
+].filter(Boolean)));
+let apiBasePromise = null;
+
+function withTimeout(ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return { signal: ctrl.signal, done: () => clearTimeout(timer) };
+}
+
+async function pingApi(base) {
+  const timeout = withTimeout(1200);
+  try {
+    const response = await fetch(base + "/api/health", { method: "GET", signal: timeout.signal });
+    return response.ok;
+  } catch (_) {
+    return false;
+  } finally {
+    timeout.done();
+  }
+}
+
+async function ensureApiBase(force) {
+  if (!force && apiBasePromise) {
+    return apiBasePromise;
+  }
+
+  apiBasePromise = (async () => {
+    if (!force) {
+      const ok = await pingApi(API_BASE);
+      if (ok) return API_BASE;
+    }
+
+    for (let i = 0; i < API_CANDIDATES.length; i += 1) {
+      const candidate = API_CANDIDATES[i];
+      if (!candidate) continue;
+      if (candidate === API_BASE && !force) continue;
+      const ok = await pingApi(candidate);
+      if (ok) {
+        API_BASE = candidate;
+        localStorage.setItem("seided_api_base", API_BASE);
+        return API_BASE;
+      }
+    }
+    return API_BASE;
+  })();
+
+  return apiBasePromise;
+}
+
+async function postJsonWithBase(base, path, payload) {
+  const response = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload || {})
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.error) {
+    throw new Error(data.error || "Request failed with status " + response.status);
+  }
+  return data;
+}
+
+const analyzeInputEl = document.getElementById("analyze-input");
+const analyzeTierEl = document.getElementById("analyze-tier");
+const analyzeBtnEl = document.getElementById("analyze-btn");
+const analyzeBtnLabelEl = document.getElementById("analyze-btn-label");
+const analyzeStatusEl = document.getElementById("analyze-status");
+const analyzeErrorEl = document.getElementById("analyze-error");
+
+const resultAddressEl = document.getElementById("result-address");
+const resultMetaEl = document.getElementById("result-meta");
+const resultVerdictEl = document.getElementById("result-verdict");
+const resultMonthlyEl = document.getElementById("result-monthly-cost");
+const resultPriceVsEl = document.getElementById("result-price-vs");
+const resultOfferEl = document.getElementById("result-offer");
+const resultTrendEl = document.getElementById("result-trend");
+const resultFlagsEl = document.getElementById("result-flags");
+const resultNegTitleEl = document.getElementById("result-negotiation-title");
+const resultNegSubEl = document.getElementById("result-negotiation-sub");
+const resultNegCtaEl = document.getElementById("result-negotiation-cta");
+
+const waitlistEmailEl = document.getElementById("wl-email");
+const waitlistButtonEl = document.getElementById("wl-btn");
+const waitlistFormEl = document.getElementById("wl-form");
+const waitlistSuccessEl = document.getElementById("wl-success");
+const waitlistSubEl = document.getElementById("wl-sub");
+
+const priceFreeBtnEl = document.getElementById("price-free-btn");
+const priceProBtnEl = document.getElementById("price-pro-btn");
+
+function toText(value, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  return String(value);
+}
+
+function setAnalyzeStatus(message, tone) {
+  analyzeStatusEl.textContent = message || "";
+  analyzeStatusEl.className = "hero-status" + (tone ? " " + tone : "");
+}
+
+function setAnalyzeError(message) {
+  analyzeErrorEl.textContent = message || "";
+  if (message) {
+    analyzeInputEl.classList.add("error");
+  } else {
+    analyzeInputEl.classList.remove("error");
+  }
+}
+
+function setWaitlistStatus(message, tone) {
+  waitlistSubEl.textContent = message || "No spam. Unsubscribe any time.";
+  waitlistSubEl.style.color = tone === "error" ? "#DC2626" : (tone === "success" ? "#059669" : "");
+}
+
+async function postJson(path, payload) {
+  try {
+    return await postJsonWithBase(API_BASE, path, payload);
+  } catch (error) {
+    const message = String(error && error.message || "");
+    const networkFailure = (error && error.name === "TypeError") || message.includes("Failed to fetch") || message.includes("NetworkError");
+    if (!networkFailure) {
+      throw error;
+    }
+  }
+  await ensureApiBase(true);
+  return postJsonWithBase(API_BASE, path, payload);
+}
+
+function trackFrontendEvent(event, properties) {
+  ensureApiBase(false).then(base => {
+    fetch(base + "/api/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: event, properties: properties || {} })
+    }).catch(() => undefined);
+  }).catch(() => undefined);
+}
+
+function buildUrlForFile(fileNameWithEncoding) {
+  const url = new URL(window.location.href);
+  const parts = url.pathname.split("/");
+  parts[parts.length - 1] = fileNameWithEncoding;
+  url.pathname = parts.join("/");
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+}
+
+function getVerdictStyle(verdict) {
+  const normalized = toText(verdict, "").toUpperCase();
+  if (normalized === "BUY") {
+    return { icon: "✅", color: "#059669", bg: "#ECFDF5" };
+  }
+  if (normalized === "WALK AWAY" || normalized === "WALK") {
+    return { icon: "🚫", color: "#DC2626", bg: "#FEF2F2" };
+  }
+  if (normalized === "INSUFFICIENT DATA" || normalized === "INSUFFICIENT_DATA") {
+    return { icon: "🧭", color: "#1B3A6B", bg: "#EDF3FB" };
+  }
+  return { icon: "⚡", color: "#D97706", bg: "#FFFBEB" };
+}
+
+function applyVerdict(verdict) {
+  const text = toText(verdict, "NEGOTIATE");
+  const style = getVerdictStyle(text);
+  resultVerdictEl.textContent = style.icon + " VERDICT: " + text;
+  resultVerdictEl.style.background = style.bg;
+  resultVerdictEl.style.borderColor = style.color;
+  resultVerdictEl.style.color = style.color;
+}
+
+function colorPriceVs(value) {
+  const text = toText(value, "").toLowerCase();
+  if (text.includes("over") || text.includes("above") || text.includes("expensive")) {
+    resultPriceVsEl.style.color = "#D97706";
+    return;
+  }
+  if (text.includes("under") || text.includes("below") || text.includes("deal") || text.includes("fair")) {
+    resultPriceVsEl.style.color = "#059669";
+    return;
+  }
+  resultPriceVsEl.style.color = "#111827";
+}
+
+function colorTrend(value) {
+  const text = toText(value, "").toLowerCase();
+  if (text.includes("depreciating") || text.includes("declining")) {
+    resultTrendEl.style.color = "#DC2626";
+    return;
+  }
+  if (text.includes("appreciating") || text.includes("growing")) {
+    resultTrendEl.style.color = "#059669";
+    return;
+  }
+  resultTrendEl.style.color = "#111827";
+}
+
+function renderFlags(flags) {
+  if (!Array.isArray(flags) || !flags.length) {
+    resultFlagsEl.innerHTML = '<div class="hc-flag orange"><span class="hc-flag-icon">!</span><div class="hc-flag-text"><strong>Coverage note</strong>No red flag details returned yet.</div></div>';
+    return;
+  }
+
+  resultFlagsEl.innerHTML = "";
+  flags.slice(0, 4).forEach(flag => {
+    const severity = toText(flag && flag.severity, "yellow").toLowerCase();
+    const tone = severity === "red" ? "red" : (severity === "green" ? "green" : "orange");
+    const icon = tone === "red" ? "!" : (tone === "green" ? "✓" : "!");
+    const title = tone === "red" ? "Priority risk" : (tone === "green" ? "Positive offset" : "Watch item");
+    const row = document.createElement("div");
+    row.className = "hc-flag " + tone;
+    row.innerHTML = `<span class="hc-flag-icon">${icon}</span><div class="hc-flag-text"><strong>${title}</strong>${toText(flag && flag.text, "Flag unavailable")}</div>`;
+    resultFlagsEl.appendChild(row);
+  });
+}
+
+function extractOffer(analysis) {
+  const strategy = Array.isArray(analysis && analysis.negotiation_strategy) ? analysis.negotiation_strategy : [];
+  for (let i = 0; i < strategy.length; i += 1) {
+    const match = String(strategy[i]).match(/\$[\d,]+/);
+    if (match) return match[0];
+  }
+  return "See strategy";
+}
+
+function renderNegotiation(analysis) {
+  const strategy = Array.isArray(analysis && analysis.negotiation_strategy) ? analysis.negotiation_strategy : [];
+  if (!strategy.length) {
+    resultNegTitleEl.textContent = "🔒 Negotiation Strategy Locked";
+    resultNegSubEl.textContent = "Run Pro tier for offer steps and walk-away price.";
+    resultNegCtaEl.textContent = "Unlock $29";
+    resultNegCtaEl.disabled = false;
+    return;
+  }
+
+  resultNegTitleEl.textContent = "✅ Negotiation Strategy Ready";
+  resultNegSubEl.textContent = strategy.slice(0, 2).join(" · ");
+  resultNegCtaEl.textContent = "Pro Included";
+  resultNegCtaEl.disabled = true;
+}
+
+function renderAnalysis(data, tier) {
+  const property = data && data.property ? data.property : {};
+  const quick = data && data.quick_price_check ? data.quick_price_check : {};
+  const monthly = data && data.monthly_costs ? data.monthly_costs : null;
+  const full = data && data.full_analysis ? data.full_analysis : null;
+
+  resultAddressEl.textContent = toText(property.address, "Address not provided");
+
+  const listingPrice = toText(property.listing_price_formatted, "Price unavailable");
+  const beds = property.beds ? property.beds + "bd" : "?bd";
+  const baths = property.baths ? property.baths + "ba" : "?ba";
+  const sqft = property.sqft ? property.sqft.toLocaleString() + " sq ft" : "sq ft n/a";
+  const dom = property.days_on_market ? "Listed " + property.days_on_market + " days ago" : "DOM unavailable";
+  resultMetaEl.textContent = listingPrice + " · " + beds + " / " + baths + " · " + sqft + " · " + dom;
+
+  applyVerdict(full ? full.verdict : "FREE PREVIEW");
+  resultMonthlyEl.textContent = monthly && monthly.total_monthly_formatted ? monthly.total_monthly_formatted : "N/A";
+
+  const priceVsText = toText(quick.price_vs_market, "Not available");
+  resultPriceVsEl.textContent = priceVsText;
+  colorPriceVs(priceVsText);
+
+  const trendText = toText(quick.neighborhood_trend, "Unknown");
+  resultTrendEl.textContent = trendText;
+  colorTrend(trendText);
+
+  if (tier === "pro" && full) {
+    resultOfferEl.textContent = extractOffer(full);
+    resultOfferEl.style.color = "#059669";
+    renderFlags(full.red_flags);
+    renderNegotiation(full);
+  } else {
+    resultOfferEl.textContent = "Upgrade for offer";
+    resultOfferEl.style.color = "#D97706";
+    renderFlags([]);
+    renderNegotiation(null);
+  }
+}
+
+async function runAnalyze() {
+  const userInput = analyzeInputEl.value.trim();
+  const tier = analyzeTierEl.value || "pro";
+  setAnalyzeError("");
+
+  if (!userInput) {
+    setAnalyzeError("Please paste a Zillow URL or Auburn address before running analysis.");
+    analyzeInputEl.focus();
+    return;
+  }
+
+  if (userInput.includes("zillow.com") && !userInput.includes("/homedetails/")) {
+    setAnalyzeError("Please paste a direct Zillow listing URL that includes /homedetails/.");
+    analyzeInputEl.focus();
+    return;
+  }
+
+  analyzeBtnEl.disabled = true;
+  analyzeBtnEl.classList.add("loading");
+  analyzeBtnLabelEl.textContent = "Analyzing...";
+  setAnalyzeStatus("Analyzing property with Seided AI...", "loading");
+  trackFrontendEvent("analysis_clicked", { tier: tier, input_type: userInput.includes("zillow.com") ? "zillow_url" : "address" });
+
+  try {
+    const data = await postJson("/api/analyze", { input: userInput, tier: tier });
+    localStorage.setItem("seided_last_analysis", JSON.stringify({
+      input: userInput,
+      tier: tier,
+      response: data,
+      saved_at: new Date().toISOString()
+    }));
+
+    renderAnalysis(data, tier);
+    setAnalyzeStatus("Analysis complete. Card updated with live API results.", "success");
+    trackFrontendEvent("analysis_completed_ui", { tier: tier, verdict: data.full_analysis && data.full_analysis.verdict });
+  } catch (error) {
+    const message = String(error && error.message || "");
+    const networkFailure = (error && error.name === "TypeError") || message.includes("Failed to fetch") || message.includes("NetworkError");
+    if (networkFailure) {
+      setAnalyzeStatus("Could not reach API. Tried local endpoints; start Seided API and retry.", "error");
+    } else {
+      setAnalyzeStatus(message, "error");
+      setAnalyzeError(message);
+    }
+    trackFrontendEvent("analysis_failed_ui", { tier: tier, reason: message });
+  } finally {
+    analyzeBtnEl.disabled = false;
+    analyzeBtnEl.classList.remove("loading");
+    analyzeBtnLabelEl.textContent = "Analyze →";
+  }
+}
+
+async function startCheckout(source) {
+  const propertyInput = analyzeInputEl.value.trim() || resultAddressEl.textContent || "unknown_property";
+  setAnalyzeStatus("Opening secure checkout...", "loading");
+  trackFrontendEvent("pro_checkout_clicked", { source: source || "unknown", has_property_input: Boolean(propertyInput) });
+
+  try {
+    const checkout = await postJson("/api/payments/create-checkout-session", {
+      property_input: propertyInput,
+      tier: "pro",
+      success_url: buildUrlForFile("Seided%20Sample%20Report.html") + "?checkout=success",
+      cancel_url: buildUrlForFile("Seided%20Landing%20Page.html") + "#pricing"
+    });
+    if (!checkout.checkout_url) {
+      throw new Error("Checkout URL was not returned.");
+    }
+    window.location.href = checkout.checkout_url;
+  } catch (error) {
+    const message = String(error && error.message || "Could not start checkout.");
+    setAnalyzeStatus(message, "error");
+    trackFrontendEvent("pro_checkout_failed", { source: source || "unknown", reason: message });
+  }
+}
+
+async function submitWaitlist() {
+  const email = waitlistEmailEl.value.trim();
+  if (!email || !email.includes("@")) {
+    waitlistEmailEl.style.borderColor = "#DC2626";
+    setWaitlistStatus("Please enter a valid email address.", "error");
+    waitlistEmailEl.focus();
+    return;
+  }
+
+  waitlistEmailEl.style.borderColor = "";
+  waitlistButtonEl.disabled = true;
+  waitlistButtonEl.textContent = "Joining...";
+  setWaitlistStatus("Saving your spot...", "");
+
+  try {
+    await postJson("/api/waitlist", {
+      email: email,
+      source: "landing_page",
+      metadata: { page: "landing", path: window.location.pathname }
+    });
+    waitlistFormEl.style.display = "none";
+    waitlistSuccessEl.style.display = "block";
+    setWaitlistStatus("You're in. We will email you when new access opens.", "success");
+    trackFrontendEvent("waitlist_joined_ui", { source: "landing_page" });
+  } catch (error) {
+    const message = String(error && error.message || "Could not join waitlist.");
+    setWaitlistStatus(message, "error");
+    trackFrontendEvent("waitlist_failed_ui", { source: "landing_page", reason: message });
+  } finally {
+    waitlistButtonEl.disabled = false;
+    waitlistButtonEl.textContent = "Join Waitlist";
+  }
+}
+
+document.querySelectorAll(".nav-links a").forEach(a => {
+  a.addEventListener("click", () => {
+    document.querySelectorAll(".nav-links a").forEach(x => { x.style.color = ""; });
+    a.style.color = "#111827";
+  });
+});
+
+analyzeBtnEl.addEventListener("click", runAnalyze);
+analyzeInputEl.addEventListener("keydown", event => {
+  if (event.key === "Enter") { event.preventDefault(); runAnalyze(); }
+});
+
+waitlistButtonEl.addEventListener("click", submitWaitlist);
+waitlistEmailEl.addEventListener("keydown", event => {
+  if (event.key === "Enter") { event.preventDefault(); submitWaitlist(); }
+});
+
+priceFreeBtnEl.addEventListener("click", () => {
+  analyzeTierEl.value = "free";
+  analyzeInputEl.focus();
+  setAnalyzeStatus("Free tier selected. Enter a property and run analysis.", "");
+  trackFrontendEvent("free_cta_clicked", { source: "pricing" });
+  document.querySelector(".hero").scrollIntoView({ behavior: "smooth" });
+});
+
+priceProBtnEl.addEventListener("click", () => {
+  analyzeTierEl.value = "pro";
+  startCheckout("pricing_pro_button");
+});
+
+resultNegCtaEl.addEventListener("click", () => {
+  if (resultNegCtaEl.disabled) return;
+  startCheckout("results_unlock_button");
+});
+
+trackFrontendEvent("landing_page_viewed", { page: "landing", viewport_width: window.innerWidth });
+ensureApiBase(false).catch(() => undefined);
+</script>
+</body>
+</html>
