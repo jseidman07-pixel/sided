@@ -4,370 +4,242 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About Me | Seided</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1B3A6B;
-    --navy-deep: #0D1F3C;
-    --gold: #C8A84B;
-    --gold-light: #E2C67A;
-    --text: #1A2A3A;
-    --muted: #5D738F;
-    --bg: #F4F7FC;
-    --line: #DCE6F2;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111827; background: #fff; line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111827; --body: #374151; --muted: #6B7280; --faint: #9CA3AF;
+  --border: #E5E7EB; --surface: #F9FAFB; --surface-2: #F3F4F6;
+  --white: #FFFFFF; --gold: #C8A84B; --gold-dark: #A8872E;
+  --gold-bg: #FFFBF0; --gold-border: #EDD96A;
+  --navy: #1B3A6B; --navy-deep: #0D1F3C;
+  --r: 10px; --r-lg: 16px; --r-xl: 24px;
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.06); --sh-md: 0 4px 16px rgba(0,0,0,0.08);
+}
 
-  body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--text);
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 70%);
-    line-height: 1.6;
-  }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
 
-  a { color: inherit; text-decoration: none; }
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+  height: 68px; display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-wordmark { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer;
+  transition: opacity .15s; font-family: inherit;
+}
+.nav-cta:hover { opacity: 0.8; }
 
-  nav {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 64px;
-    background: var(--navy-deep);
-    border-bottom: 1px solid rgba(200, 168, 75, 0.22);
-    z-index: 10;
-  }
+/* PAGE HERO */
+.page-hero {
+  padding: 140px 0 88px; background: var(--white); position: relative;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 400px;
+  background: linear-gradient(180deg, #F8FAFF 0%, transparent 100%); pointer-events: none;
+}
+.page-hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.page-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.page-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+h1 {
+  font-size: clamp(38px, 5vw, 58px); font-weight: 900; color: var(--ink);
+  line-height: 1.1; letter-spacing: -2px; margin-bottom: 18px;
+}
+.page-lead { font-size: 17px; color: var(--muted); line-height: 1.78; max-width: 500px; margin-bottom: 18px; }
+.demo-note {
+  font-size: 12px; color: var(--faint); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  line-height: 1.5; max-width: 500px; margin-bottom: 22px;
+}
+.hero-cta {
+  display: inline-block; background: var(--gold); color: #fff;
+  font-size: 14px; font-weight: 700; padding: 12px 22px;
+  border-radius: var(--r); transition: background .15s;
+}
+.hero-cta:hover { background: var(--gold-dark); }
 
-  .nav-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    height: 100%;
-    padding: 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+/* Portrait card */
+.portrait-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-xl); padding: 28px; box-shadow: var(--sh-md);
+  max-width: 360px;
+}
+.portrait-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--surface-2); border: 2px solid var(--border);
+  overflow: hidden; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.portrait-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.portrait-avatar-fallback {
+  font-size: 28px; font-weight: 900; color: var(--gold); font-family: inherit;
+}
+.portrait-name { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; margin-bottom: 3px; }
+.portrait-role { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.portrait-bio { font-size: 14px; color: var(--muted); line-height: 1.72; }
+.portrait-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.portrait-tag {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 20px;
+}
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+/* SECTIONS */
+.page-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+.page-section:last-of-type { border-bottom: none; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 42px); font-weight: 900; color: var(--ink);
+  line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 14px;
+}
+h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.2px; }
+.section-copy { font-size: 16px; color: var(--muted); line-height: 1.72; max-width: 760px; }
 
-  .mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 7px;
-    background: var(--gold);
-    display: grid;
-    place-items: center;
-  }
+/* Timeline */
+.timeline-list { margin-top: 24px; }
+.timeline-row {
+  display: grid; grid-template-columns: 70px 1fr; gap: 20px;
+  padding: 18px 0; border-bottom: 1px solid var(--border); align-items: start;
+}
+.timeline-row:last-child { border-bottom: none; padding-bottom: 0; }
+.tl-year { font-size: 14px; font-weight: 800; color: var(--gold); letter-spacing: -0.3px; margin-top: 1px; }
+.tl-event { font-size: 15px; color: var(--body); line-height: 1.65; }
 
-  .brand-title { color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: 0.4px; }
-  .brand-sub { color: #7D98B7; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: -2px; }
+/* Principle cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
+.card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.card:hover { border-color: var(--gold-border); box-shadow: var(--sh-sm); }
+.card h3 { margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
 
-  .nav-links {
-    display: flex;
-    gap: 24px;
-    color: #8CAAC7;
-    font-size: 14px;
-    font-weight: 500;
-  }
+/* CTA section */
+.cta-section { padding: 52px 0 80px; }
+.cta-band {
+  background: var(--ink); border-radius: var(--r-xl); padding: 32px 36px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.cta-band-text h3 { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin-bottom: 6px; }
+.cta-band-text p { color: rgba(255,255,255,0.45); font-size: 15px; }
+.btn-gold {
+  display: inline-block; background: var(--gold); color: #fff;
+  font-size: 14px; font-weight: 700; padding: 12px 22px;
+  border-radius: var(--r); transition: background .15s;
+}
+.btn-gold:hover { background: var(--gold-dark); }
 
-  .nav-links a:hover { color: #FFFFFF; }
+/* FOOTER */
+footer { background: var(--white); border-top: 1px solid var(--border); padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-wordmark { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+.footer-tagline { font-size: 10px; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { color: var(--faint); font-size: 13px; transition: color .15s; }
+.footer-links a:hover { color: var(--muted); }
+.footer-copy { color: var(--faint); font-size: 12px; }
 
-  .container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  .hero {
-    padding: 120px 0 64px;
-    background: radial-gradient(ellipse at 80% 20%, rgba(200,168,75,0.18), transparent 45%), var(--navy-deep);
-    color: #FFFFFF;
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 44px;
-    align-items: center;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 14px;
-  }
-
-  h1 {
-    font-size: clamp(36px, 5vw, 60px);
-    line-height: 1.1;
-    letter-spacing: -0.8px;
-    margin-bottom: 16px;
-  }
-
-  .lead {
-    max-width: 560px;
-    font-size: 18px;
-    color: #9EB7D1;
-    margin-bottom: 26px;
-  }
-  .hero-demo-note {
-    max-width: 560px;
-    margin-bottom: 22px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(200,168,75,0.45);
-    background: rgba(200,168,75,0.14);
-    color: #E2D5AF;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .hero-cta {
-    display: inline-block;
-    background: var(--gold);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 14px;
-    border-radius: 9px;
-    padding: 12px 20px;
-    transition: background 0.2s ease;
-  }
-
-  .hero-cta:hover { background: var(--gold-light); }
-
-  .portrait-wrap {
-    justify-self: end;
-    width: min(360px, 100%);
-    border: 1px solid rgba(200,168,75,0.35);
-    border-radius: 20px;
-    padding: 26px;
-    background: rgba(255,255,255,0.04);
-    backdrop-filter: blur(6px);
-    animation: float-in 0.7s ease;
-  }
-
-  .portrait {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    margin-bottom: 16px;
-    overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.34);
-    background: #1A2E4D;
-  }
-
-  .portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    display: block;
-  }
-
-  .portrait-name { font-size: 22px; font-weight: 800; margin-bottom: 2px; }
-  .portrait-role { color: #9EB7D1; font-size: 14px; margin-bottom: 12px; }
-  .portrait-note { color: #BFD0E2; font-size: 14px; }
-
-  .section {
-    padding: 68px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .section:last-of-type { border-bottom: none; }
-
-  .section-label {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.6px;
-    margin-bottom: 12px;
-  }
-
-  h2 {
-    color: var(--navy);
-    font-size: clamp(30px, 4.4vw, 46px);
-    line-height: 1.15;
-    letter-spacing: -0.5px;
-    margin-bottom: 16px;
-  }
-
-  .section-copy {
-    color: var(--muted);
-    max-width: 760px;
-    font-size: 17px;
-  }
-
-  .timeline {
-    margin-top: 26px;
-    display: grid;
-    gap: 16px;
-  }
-
-  .timeline-row {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 18px;
-    align-items: start;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .year {
-    color: var(--navy);
-    font-weight: 800;
-    letter-spacing: 0.4px;
-  }
-
-  .event {
-    color: var(--muted);
-  }
-
-  .principles {
-    margin-top: 28px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-
-  .principle {
-    border-top: 3px solid var(--gold);
-    padding-top: 14px;
-  }
-
-  .principle h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin-bottom: 8px;
-  }
-
-  .principle p {
-    color: var(--muted);
-    font-size: 15px;
-  }
-
-  .cta {
-    padding: 60px 0 82px;
-  }
-
-  .cta-panel {
-    background: var(--navy);
-    color: #FFFFFF;
-    border-radius: 18px;
-    padding: 34px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .cta-panel h3 {
-    font-size: 30px;
-    line-height: 1.15;
-    margin-bottom: 6px;
-  }
-
-  .cta-panel p { color: #AFC3D8; }
-
-  .cta-btn {
-    background: var(--gold);
-    color: #FFFFFF;
-    padding: 12px 20px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .cta-btn:hover { background: var(--gold-light); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    color: #6E88A7;
-    font-size: 13px;
-    padding: 20px 0 34px;
-  }
-
-  @keyframes float-in {
-    from { transform: translateY(10px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-
-  @media (max-width: 900px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-    }
-
-    .portrait-wrap {
-      justify-self: start;
-    }
-
-    .principles {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 760px) {
-    .nav-links { display: none; }
-
-    .timeline-row {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-  }
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .page-hero-inner, .grid-3 { grid-template-columns: 1fr; }
+  .portrait-card { max-width: 100%; }
+  .nav-links { display: none; }
+}
+@media (max-width: 620px) {
+  .container, .nav-inner { padding: 0 20px; }
+  h1 { letter-spacing: -1.5px; }
+  .cta-band { padding: 24px 22px; }
+  .timeline-row { grid-template-columns: 1fr; gap: 4px; }
+}
 </style>
 </head>
 <body>
+
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="Seided%20Landing%20Page.html">
-      <div class="mark">
-        <svg viewBox="0 0 24 20" width="18" height="16" fill="none">
-          <path d="M12 1L23 19H1L12 1Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <div>
-        <div class="brand-title">Seided</div>
-        <div class="brand-sub">100% Buyer-Side</div>
-      </div>
+    <a class="nav-logo" href="Seided%20Landing%20Page.html">
+      <svg viewBox="0 0 28 24" fill="none" width="24" height="20">
+        <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-wordmark">Seided</div>
     </a>
     <div class="nav-links">
       <a href="Seided%20Landing%20Page.html">Home</a>
       <a href="Seided%20About%20Company.html">About Company</a>
       <a href="Seided%20Sample%20Report.html">Sample Report</a>
+      <a href="Seided%20Methodology.html">Methodology</a>
       <a href="mailto:hello@seided.ai">Contact</a>
     </div>
+    <a class="nav-cta" href="Seided%20Landing%20Page.html#pricing">Try Seided</a>
   </div>
 </nav>
 
-<section class="hero">
+<section class="page-hero">
   <div class="container">
-    <div class="hero-inner">
+    <div class="page-hero-inner">
       <div>
-        <div class="eyebrow">Founder Story</div>
-        <h1>Hi, I am Jenna Seidman.</h1>
-        <p class="lead">
+        <div class="page-eyebrow"><span class="page-eyebrow-dot"></span>Founder Story</div>
+        <h1>Hi, I'm Jenna Seidman.</h1>
+        <p class="page-lead">
           I built Seided because home buyers deserve guidance that is not tied to commission.
           My job is to give you one thing: clear, defensible advice before you sign anything.
         </p>
-        <div class="hero-demo-note">
+        <div class="demo-note">
           Demo notice: Seided is currently an in-development product preview and not yet a fully production deployment.
         </div>
         <a class="hero-cta" href="Seided%20Landing%20Page.html#pricing">Try Seided</a>
       </div>
-      <div class="portrait-wrap">
-        <div class="portrait">
-          <img src="jenna-headshot.png" alt="Jenna Seidman headshot" />
+      <div class="portrait-card">
+        <div class="portrait-avatar">
+          <img src="jenna-headshot.png" alt="Jenna Seidman" onerror="this.style.display='none'; this.parentNode.querySelector('.portrait-avatar-fallback').style.display='flex';">
+          <span class="portrait-avatar-fallback" style="display:none">JS</span>
         </div>
         <div class="portrait-name">Jenna Seidman</div>
         <div class="portrait-role">Founder, Seided</div>
-        <div class="portrait-note">
-          I am a freshman at Auburn University studying Computer Science and Finance. I am from Dresher, Pennsylvania, and I focus on real estate research, buyer advocacy, and product design to help people make better purchase decisions.
+        <div class="portrait-bio">
+          I'm a freshman at Auburn University studying Computer Science and Finance. I'm from Dresher, Pennsylvania, and I focus on real estate research, buyer advocacy, and product design to help people make better purchase decisions.
+        </div>
+        <div class="portrait-tags">
+          <span class="portrait-tag">Auburn University</span>
+          <span class="portrait-tag">CS + Finance</span>
+          <span class="portrait-tag">Real Estate</span>
+          <span class="portrait-tag">Buyer Advocacy</span>
         </div>
       </div>
     </div>
@@ -375,9 +247,9 @@
 </section>
 
 <main>
-  <section class="section">
+  <section class="page-section" style="background:var(--surface)">
     <div class="container">
-      <div class="section-label">Why I Started</div>
+      <div class="section-eyebrow">Why I Started</div>
       <h2>Most buyers are making six-figure decisions with conflicted advice.</h2>
       <p class="section-copy">
         Every major platform and transaction participant gets paid when a deal closes. That creates pressure to move fast, not to think clearly. Seided exists to flip that dynamic by giving buyers an independent second brain: price context, risk signals, and a plain-English recommendation.
@@ -385,41 +257,41 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="page-section">
     <div class="container">
-      <div class="section-label">Background</div>
+      <div class="section-eyebrow">Background</div>
       <h2>How this came together</h2>
-      <div class="timeline">
+      <div class="timeline-list">
         <div class="timeline-row">
-          <div class="year">2024</div>
-          <div class="event">Started compiling local market research and repeatable deal breakdown templates for first-time buyers.</div>
+          <div class="tl-year">2024</div>
+          <div class="tl-event">Started compiling local market research and repeatable deal breakdown templates for first-time buyers.</div>
         </div>
         <div class="timeline-row">
-          <div class="year">2025</div>
-          <div class="event">Converted the workflow into a structured analysis framework covering monthly cost reality, comp pricing, and negotiation leverage.</div>
+          <div class="tl-year">2025</div>
+          <div class="tl-event">Converted the workflow into a structured analysis framework covering monthly cost reality, comp pricing, and negotiation leverage.</div>
         </div>
         <div class="timeline-row">
-          <div class="year">2026</div>
-          <div class="event">Launched Seided to make buyer-side intelligence available instantly from a single address or listing URL.</div>
+          <div class="tl-year">2026</div>
+          <div class="tl-event">Launched Seided to make buyer-side intelligence available instantly from a single address or listing URL.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="page-section" style="background:var(--surface)">
     <div class="container">
-      <div class="section-label">How I Operate</div>
+      <div class="section-eyebrow">How I Operate</div>
       <h2>Three principles behind every recommendation</h2>
-      <div class="principles">
-        <div class="principle">
+      <div class="grid-3">
+        <div class="card">
           <h3>Evidence first</h3>
           <p>Every verdict must be grounded in actual numbers: comps, carrying costs, and risk indicators.</p>
         </div>
-        <div class="principle">
+        <div class="card">
           <h3>No sugarcoating</h3>
           <p>If the deal is weak, I say it. If the risk is high, I call it directly and explain why.</p>
         </div>
-        <div class="principle">
+        <div class="card">
           <h3>Buyer outcome</h3>
           <p>The recommendation is designed to protect your downside and improve your negotiating position.</p>
         </div>
@@ -427,21 +299,42 @@
     </div>
   </section>
 
-  <section class="cta">
+  <section class="cta-section">
     <div class="container">
-      <div class="cta-panel">
-        <div>
+      <div class="cta-band">
+        <div class="cta-band-text">
           <h3>Have a property in mind?</h3>
           <p>Run an analysis and get a clear buy, negotiate, or walk-away call.</p>
         </div>
-        <a class="cta-btn" href="Seided%20Landing%20Page.html">Analyze a Property</a>
+        <a class="btn-gold" href="Seided%20Landing%20Page.html">Analyze a Property</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="container">© 2026 Seided. Demo preview in active development.</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 28 24" fill="none" width="20" height="17">
+          <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="footer-wordmark">Seided</div>
+          <div class="footer-tagline">100% Buyer-Side AI</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="Seided%20Landing%20Page.html">Home</a>
+        <a href="Seided%20About%20Company.html">About Company</a>
+        <a href="Seided%20Sample%20Report.html">Sample Report</a>
+        <a href="Seided%20Methodology.html">Methodology</a>
+        <a href="mailto:hello@seided.ai">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Seided · Demo build</div>
+    </div>
+  </div>
 </footer>
+
 </body>
 </html>

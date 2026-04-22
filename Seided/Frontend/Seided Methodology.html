@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Methodology | Seided</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111827; background: #fff; line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+:root {
+  --ink: #111827; --body: #374151; --muted: #6B7280; --faint: #9CA3AF;
+  --border: #E5E7EB; --surface: #F9FAFB; --surface-2: #F3F4F6;
+  --white: #FFFFFF; --gold: #C8A84B; --gold-dark: #A8872E;
+  --gold-bg: #FFFBF0; --gold-border: #EDD96A;
+  --navy: #1B3A6B; --navy-deep: #0D1F3C;
+  --green: #059669; --green-bg: #ECFDF5; --green-border: #6EE7B7;
+  --orange: #D97706; --orange-bg: #FFFBEB; --orange-border: #FCD34D;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FCA5A5;
+  --r: 10px; --r-lg: 16px; --r-xl: 24px;
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.06); --sh-md: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+  height: 68px; display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-wordmark { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer;
+  transition: opacity .15s; font-family: inherit;
+}
+.nav-cta:hover { opacity: 0.8; }
+
+/* HERO */
+.page-hero {
+  padding: 140px 0 88px; background: var(--white); position: relative;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 400px;
+  background: linear-gradient(180deg, #F8FAFF 0%, transparent 100%); pointer-events: none;
+}
+.page-hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.page-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.page-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+h1 {
+  font-size: clamp(38px, 5vw, 58px); font-weight: 900; color: var(--ink);
+  line-height: 1.1; letter-spacing: -2px; margin-bottom: 18px;
+}
+.page-lead { font-size: 17px; color: var(--muted); line-height: 1.78; max-width: 500px; margin-bottom: 16px; }
+.demo-note {
+  font-size: 12px; color: var(--faint); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  line-height: 1.5; max-width: 500px;
+}
+.hero-meta-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 4px 0; box-shadow: var(--sh-md);
+}
+.meta-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+}
+.meta-row:last-child { border-bottom: none; }
+.meta-label { font-size: 12px; color: var(--faint); font-weight: 500; }
+.meta-value { font-size: 13px; font-weight: 700; color: var(--ink); text-align: right; }
+
+/* SECTIONS */
+.page-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+.page-section:last-of-type { border-bottom: none; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 42px); font-weight: 900; color: var(--ink);
+  line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 14px;
+}
+h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.2px; }
+.section-copy { font-size: 16px; color: var(--muted); line-height: 1.72; max-width: 760px; }
+
+/* Verdict cards (4-col) */
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 28px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+
+.verdict-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.verdict-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+.verdict-card-header {
+  padding: 14px 16px; border-bottom: 1px solid;
+  display: flex; align-items: center; gap: 8px;
+}
+.verdict-pill-label { font-size: 11px; font-weight: 900; letter-spacing: 0.5px; }
+.verdict-card-body { padding: 14px 16px; }
+.verdict-card-body p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* Process rows */
+.process-list { margin-top: 28px; }
+.process-row {
+  display: grid; grid-template-columns: 100px 1fr; gap: 20px; align-items: start;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px 20px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.process-row:hover { border-color: var(--gold-border); }
+.step-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--gold); padding-top: 2px;
+}
+.process-row h3 { margin-bottom: 4px; }
+.process-row p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+/* Metrics table */
+.metrics-table {
+  margin-top: 24px; border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--white); box-shadow: var(--sh-sm);
+}
+.table-head {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 0; background: var(--ink); padding: 12px 18px;
+}
+.table-head > div { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; }
+.table-row {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 0; padding: 13px 18px; border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+.table-row:last-child { border-bottom: none; }
+.table-row:hover { background: var(--surface); }
+.table-row > div { font-size: 14px; color: var(--body); }
+.table-row > div:first-child { font-weight: 600; color: var(--ink); }
+.table-row > div:last-child { color: var(--muted); font-size: 13px; }
+
+/* Note band */
+.note-band {
+  margin-top: 20px; border-radius: var(--r); padding: 14px 16px;
+  background: var(--gold-bg); border: 1px solid var(--gold-border);
+  color: var(--body); font-size: 14px; line-height: 1.65;
+}
+
+/* Info cards */
+.card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px;
+  transition: border-color .2s;
+}
+.card:hover { border-color: var(--gold-border); }
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+.card p strong { color: var(--ink); }
+
+/* Final CTA */
+.final-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn-gold {
+  display: inline-block; background: var(--gold); color: #fff;
+  font-size: 14px; font-weight: 700; padding: 11px 20px;
+  border-radius: var(--r); transition: background .15s;
+}
+.btn-gold:hover { background: var(--gold-dark); }
+.btn-outline {
+  display: inline-block; background: var(--white); color: var(--ink);
+  font-size: 14px; font-weight: 700; padding: 11px 20px;
+  border-radius: var(--r); border: 1.5px solid var(--border);
+  transition: background .15s;
+}
+.btn-outline:hover { background: var(--surface); }
+
+/* FOOTER */
+footer { background: var(--white); border-top: 1px solid var(--border); padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-wordmark { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+.footer-tagline { font-size: 10px; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { color: var(--faint); font-size: 13px; transition: color .15s; }
+.footer-links a:hover { color: var(--muted); }
+.footer-copy { color: var(--faint); font-size: 12px; }
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .page-hero-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .process-row { grid-template-columns: 1fr; gap: 8px; }
+  .table-head, .table-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 14px; }
+  .table-head > div:not(:first-child), .table-row > div:not(:first-child) { display: none; }
+}
+@media (max-width: 620px) {
+  .container, .nav-inner { padding: 0 20px; }
+  h1 { letter-spacing: -1.5px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="Seided%20Landing%20Page.html">
+      <svg viewBox="0 0 28 24" fill="none" width="24" height="20">
+        <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-wordmark">Seided</div>
+    </a>
+    <div class="nav-links">
+      <a href="Seided%20Landing%20Page.html">Home</a>
+      <a href="Seided%20Sample%20Report.html">Sample Report</a>
+      <a href="Seided%20About%20Company.html">About Company</a>
+      <a href="Seided%20About%20Me.html">About Me</a>
+      <a href="mailto:hello@seided.ai">Contact</a>
+    </div>
+    <a class="nav-cta" href="Seided%20Landing%20Page.html#pricing">Try Seided</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow"><span class="page-eyebrow-dot"></span>Methodology</div>
+        <h1>How Seided builds each verdict.</h1>
+        <p class="page-lead">
+          What the report means, what data is used, and how Seided reaches a deterministic BUY, NEGOTIATE, WALK, or INSUFFICIENT_DATA outcome.
+        </p>
+        <div class="demo-note">
+          Demo notice: Seided is an in-development preview. The decision framework is deterministic, but some data inputs may use demo-mode or seed datasets.
+        </div>
+      </div>
+      <div class="hero-meta-card">
+        <div class="meta-row">
+          <span class="meta-label">Decision Style</span>
+          <span class="meta-value">Rule-based (deterministic)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">MVP Scope</span>
+          <span class="meta-value">Auburn, AL · Single-family</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Primary Output</span>
+          <span class="meta-value">Verdict + Offer Guardrails</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Trust Layer</span>
+          <span class="meta-value">Confidence + Traceability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="page-section">
+    <div class="section-eyebrow">Verdict Meaning</div>
+    <h2>What each result means for a buyer</h2>
+    <p class="section-copy">Verdicts are decision signals, not generic summaries. They reflect pricing, risk, affordability, and evidence quality together.</p>
+    <div class="grid-4">
+      <div class="verdict-card">
+        <div class="verdict-card-header" style="background:var(--green-bg);border-bottom-color:var(--green-border);">
+          <span style="font-size:16px">✅</span>
+          <span class="verdict-pill-label" style="color:var(--green)">BUY</span>
+        </div>
+        <div class="verdict-card-body">
+          <p>Pricing is supportable, risk appears manageable, and affordability guardrails are not breached.</p>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-card-header" style="background:var(--orange-bg);border-bottom-color:var(--orange-border);">
+          <span style="font-size:16px">⚡</span>
+          <span class="verdict-pill-label" style="color:var(--orange)">NEGOTIATE</span>
+        </div>
+        <div class="verdict-card-body">
+          <p>The property may still work, but only at improved terms, concessions, or a lower entry price.</p>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-card-header" style="background:var(--red-bg);border-bottom-color:var(--red-border);">
+          <span style="font-size:16px">🚫</span>
+          <span class="verdict-pill-label" style="color:var(--red)">WALK</span>
+        </div>
+        <div class="verdict-card-body">
+          <p>Risk-adjusted downside is too high at current terms due to pricing, condition, or affordability stress.</p>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-card-header" style="background:var(--surface);border-bottom-color:var(--border);">
+          <span style="font-size:16px">🧭</span>
+          <span class="verdict-pill-label" style="color:var(--navy)">INSUFF. DATA</span>
+        </div>
+        <div class="verdict-card-body">
+          <p>Evidence quality is too weak for a trusted call. Seided surfaces missing inputs instead of faking certainty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" style="background:var(--surface); margin: 0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-eyebrow">Decision Flow</div>
+    <h2>How Seided computes a report, step by step</h2>
+    <div class="process-list">
+      <div class="process-row">
+        <div class="step-label">Step 01</div>
+        <div>
+          <h3>Normalize input and pull listing facts</h3>
+          <p>Address or Zillow URL is normalized into listing facts such as price, beds, baths, square footage, and days on market.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="step-label">Step 02</div>
+        <div>
+          <h3>Build comparable sales set</h3>
+          <p>Seided builds a comp set from Auburn seed closed sales (MVP) or fallback logic, then applies adjustment and similarity weighting.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="step-label">Step 03</div>
+        <div>
+          <h3>Estimate fair-value range and price delta</h3>
+          <p>Adjusted comp values produce a fair-value low/mid/high range and a price-vs-market percentage.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="step-label">Step 04</div>
+        <div>
+          <h3>Calculate ownership cost and affordability stress</h3>
+          <p>Monthly cost includes principal, taxes, insurance, PMI, HOA, and repair reserve, then affordability ratios are evaluated.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="step-label">Step 05</div>
+        <div>
+          <h3>Run hard gates and verdict rules</h3>
+          <p>Critical issues, severe affordability, and evidence-quality gates run first. Verdict rules run second and apply confidence-aware downgrades.</p>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="step-label">Step 06</div>
+        <div>
+          <h3>Output buyer guardrails</h3>
+          <p>Seided returns verdict, offer range, walk-away price, risk flags, assumptions, limitations, source trace, and decision trace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="section-eyebrow">Metric Guide</div>
+    <h2>The key metrics that drive the recommendation</h2>
+    <div class="metrics-table">
+      <div class="table-head">
+        <div>Metric</div>
+        <div>What it shows</div>
+        <div>How it affects output</div>
+      </div>
+      <div class="table-row">
+        <div>Price vs Fair Value %</div>
+        <div style="color:var(--muted)">List price premium/discount vs modeled value</div>
+        <div>Primary verdict driver</div>
+      </div>
+      <div class="table-row">
+        <div>Comp Quality Metrics</div>
+        <div style="color:var(--muted)">Comp count, dispersion, similarity, fragility</div>
+        <div>Confidence + insufficient-data gates</div>
+      </div>
+      <div class="table-row">
+        <div>Major System Warnings</div>
+        <div style="color:var(--muted)">Condition burden for core systems</div>
+        <div>Risk escalation and WALK overrides</div>
+      </div>
+      <div class="table-row">
+        <div>Housing Cost and DTI Ratios</div>
+        <div style="color:var(--muted)">Monthly affordability stress</div>
+        <div>Verdict downgrades or hard WALK</div>
+      </div>
+      <div class="table-row">
+        <div>Reserve Months Post-Close</div>
+        <div style="color:var(--muted)">Cash resilience after close</div>
+        <div>Affordability confidence and guardrails</div>
+      </div>
+      <div class="table-row">
+        <div>DOM / Price-Cut Signals</div>
+        <div style="color:var(--muted)">Seller leverage and listing momentum</div>
+        <div>Negotiation strategy, not blind BUY flips</div>
+      </div>
+    </div>
+    <div class="note-band">
+      Seided does not use LLM-generated numeric reasoning for valuation, affordability, or overrides. Language models are reserved for phrasing and presentation only.
+    </div>
+  </section>
+
+  <section class="page-section" style="background:var(--surface); margin: 0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-eyebrow">Confidence &amp; Limits</div>
+    <h2>How confidence, assumptions, and limitations are shown</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Confidence Levels</h3>
+        <p><strong>High:</strong> stronger comp/evidence alignment and stable decision behavior.</p>
+        <p><strong>Medium:</strong> usable but with moderate uncertainty in one or more pillars.</p>
+        <p><strong>Low:</strong> weak or conflicting evidence; verdict certainty is downgraded.</p>
+      </div>
+      <div class="card">
+        <h3>Traceability</h3>
+        <p><strong>Source trace:</strong> where each section came from and reliability context.</p>
+        <p><strong>Decision trace:</strong> which rule gates fired and why final verdict was chosen.</p>
+      </div>
+    </div>
+    <div class="note-band">
+      Reports always show assumptions and limitations. If required data is missing, Seided emits INSUFFICIENT_DATA or a lower-confidence verdict instead of hidden fallback certainty.
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="section-eyebrow">Scope</div>
+    <h2>What this MVP does and does not do</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Current MVP Focus</h3>
+        <p>Auburn, Alabama single-family buyer decisions with deterministic underwriting and trust-first report outputs.</p>
+      </div>
+      <div class="card">
+        <h3>Not a replacement for</h3>
+        <p>Formal appraisal, inspection, lending underwriting, legal advice, or title/permit due diligence.</p>
+      </div>
+    </div>
+    <div class="final-cta">
+      <a class="btn-gold" href="Seided%20Landing%20Page.html">Run New Analysis</a>
+      <a class="btn-outline" href="Seided%20Sample%20Report.html">See Sample Report</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 28 24" fill="none" width="20" height="17">
+          <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="footer-wordmark">Seided</div>
+          <div class="footer-tagline">100% Buyer-Side AI</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="Seided%20Landing%20Page.html">Home</a>
+        <a href="Seided%20Sample%20Report.html">Sample Report</a>
+        <a href="Seided%20About%20Company.html">About Company</a>
+        <a href="Seided%20About%20Me.html">About Me</a>
+        <a href="mailto:hello@seided.ai">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Seided · Demo build</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

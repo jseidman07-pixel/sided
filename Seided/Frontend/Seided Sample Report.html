@@ -4,343 +4,322 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Seided Sample Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1B3A6B;
-    --navy-deep: #0D1F3C;
-    --gold: #C8A84B;
-    --gold-light: #E2C67A;
-    --text: #1A2A3A;
-    --muted: #5D738F;
-    --bg: #F4F7FC;
-    --line: #DCE6F2;
-    --green: #1E7D34;
-    --orange: #C46A00;
-    --red: #B83030;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111827; background: #fff; line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--text);
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 72%);
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration: none; }
+:root {
+  --ink: #111827; --body: #374151; --muted: #6B7280; --faint: #9CA3AF;
+  --border: #E5E7EB; --surface: #F9FAFB; --surface-2: #F3F4F6;
+  --white: #FFFFFF; --gold: #C8A84B; --gold-dark: #A8872E;
+  --gold-bg: #FFFBF0; --gold-border: #EDD96A;
+  --navy: #1B3A6B; --navy-deep: #0D1F3C;
+  --green: #059669; --green-bg: #ECFDF5; --green-border: #6EE7B7;
+  --orange: #D97706; --orange-bg: #FFFBEB; --orange-border: #FCD34D;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FCA5A5;
+  --r: 10px; --r-lg: 16px; --r-xl: 24px;
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --sh-lg: 0 12px 40px rgba(0,0,0,0.10);
+}
 
-  nav {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 64px;
-    background: var(--navy-deep);
-    border-bottom: 1px solid rgba(200,168,75,0.22);
-    z-index: 10;
-  }
-  .nav-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    height: 100%;
-    padding: 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 7px;
-    background: var(--gold);
-    display: grid;
-    place-items: center;
-  }
-  .brand-title { color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: 0.4px; }
-  .brand-sub { color: #7D98B7; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: -2px; }
-  .nav-links {
-    display: flex;
-    gap: 24px;
-    color: #8CAAC7;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .nav-links a:hover { color: #FFFFFF; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.muted { color: var(--muted); }
 
-  .container {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+  height: 68px; display: flex; align-items: center;
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-wordmark { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer;
+  transition: opacity .15s; font-family: inherit;
+}
+.nav-cta:hover { opacity: 0.8; }
 
-  .hero {
-    padding: 116px 0 56px;
-    color: #FFFFFF;
-    background:
-      radial-gradient(ellipse 62% 64% at 88% 10%, rgba(200,168,75,0.23) 0%, transparent 64%),
-      linear-gradient(120deg, #0D1F3C 0%, #162F55 48%, #1B3A6B 100%);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 30px;
-    align-items: end;
-  }
-  .eyebrow {
-    color: var(--gold-light);
-    font-size: 12px;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  h1 {
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.06;
-    letter-spacing: -0.8px;
-    margin-bottom: 10px;
-  }
-  .hero-sub {
-    color: #AFC3D8;
-    font-size: 17px;
-    max-width: 620px;
-  }
-  .hero-card {
-    border: 1px solid rgba(200,168,75,0.35);
-    border-radius: 16px;
-    background: rgba(255,255,255,0.05);
-    padding: 16px;
-    display: grid;
-    gap: 10px;
-  }
-  .hero-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    padding-bottom: 8px;
-  }
-  .hero-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-  .hero-label { color: #9FB8D3; font-size: 12px; }
-  .hero-value { color: #FFFFFF; font-size: 13px; font-weight: 700; text-align: right; }
+/* PAGE HERO */
+.page-hero {
+  padding: 140px 0 80px; background: var(--white); position: relative;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 400px;
+  background: linear-gradient(180deg, #F8FAFF 0%, transparent 100%); pointer-events: none;
+}
+.page-hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.page-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.page-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+h1 {
+  font-size: clamp(36px, 4.5vw, 54px); font-weight: 900; color: var(--ink);
+  line-height: 1.1; letter-spacing: -2px; margin-bottom: 14px;
+}
+.page-sub { font-size: 16px; color: var(--muted); line-height: 1.72; max-width: 480px; margin-bottom: 16px; }
+.demo-note {
+  font-size: 12px; color: var(--faint); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; line-height: 1.5;
+  max-width: 480px;
+}
+.status-banner {
+  margin-top: 14px; padding: 12px 14px; border-radius: var(--r);
+  background: var(--green-bg); border: 1px solid var(--green-border);
+  color: var(--green); font-size: 14px; font-weight: 600; display: none;
+  max-width: 480px;
+}
+.status-banner.show { display: block; }
 
-  .status-banner {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: rgba(30, 125, 52, 0.18);
-    border: 1px solid rgba(30, 125, 52, 0.55);
-    color: #BDEBC7;
-    font-size: 14px;
-    display: none;
-  }
-  .status-banner.show { display: block; }
-  .demo-note {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(200,168,75,0.45);
-    background: rgba(200,168,75,0.14);
-    color: #E6D9B2;
-    font-size: 13px;
-    line-height: 1.45;
-    max-width: 640px;
-  }
+/* Hero meta card */
+.hero-meta-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 4px 0; box-shadow: var(--sh-md);
+}
+.meta-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+}
+.meta-row:last-child { border-bottom: none; }
+.meta-label { font-size: 12px; color: var(--faint); font-weight: 500; }
+.meta-value { font-size: 13px; font-weight: 700; color: var(--ink); text-align: right; font-family: 'SF Mono','Fira Mono',monospace; }
 
-  .section {
-    padding: 52px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .section:last-of-type { border-bottom: none; }
+/* SECTIONS */
+.report-section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+.report-section:last-of-type { border-bottom: none; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+h2 {
+  font-size: clamp(24px, 3vw, 38px); font-weight: 900; color: var(--ink);
+  line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 6px;
+}
+h3 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.2px; }
+.prop-meta { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
 
-  .section-label {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  h2 {
-    color: var(--navy);
-    font-size: clamp(28px, 4.2vw, 44px);
-    line-height: 1.14;
-    letter-spacing: -0.45px;
-    margin-bottom: 14px;
-  }
-  .muted { color: var(--muted); }
+/* Layout grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .metric-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .metric {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .metric-label { font-size: 11px; color: #7F93AC; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 2px; }
-  .metric-value { color: var(--navy); font-size: 16px; font-weight: 700; }
+/* Metric cards */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.metric {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r); padding: 12px 14px;
+  transition: border-color .15s;
+}
+.metric:hover { border-color: var(--gold-border); }
+.metric-label { font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; font-weight: 500; }
+.metric-value { color: var(--ink); font-size: 15px; font-weight: 700; }
 
-  .verdict {
-    margin-top: 14px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(27,58,107,0.16);
-  }
-  .verdict-head {
-    padding: 16px 20px;
-    color: #fff;
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 1.1px;
-  }
-  .verdict-body {
-    padding: 14px 18px;
-    background: #f8fafc;
-    border-left: 4px solid var(--gold);
-    color: #334459;
-  }
+/* Verdict */
+.verdict {
+  border: 1.5px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; box-shadow: var(--sh-md);
+}
+.verdict-head {
+  padding: 20px 22px; color: #fff; font-weight: 900;
+  font-size: clamp(20px, 3vw, 30px);
+  display: flex; align-items: center; gap: 14px; letter-spacing: -0.5px;
+}
+.verdict-icon {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.verdict-label { line-height: 1; }
+.verdict-body {
+  padding: 16px 20px; background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--body); font-size: 14px; line-height: 1.72;
+}
 
-  .cost-table {
-    margin-top: 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    background: #fff;
-  }
-  .cost-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
-    border-bottom: 1px solid #E9EEF5;
-  }
-  .cost-row:last-child { border-bottom: none; }
-  .cost-label { color: #4E647F; font-size: 14px; }
-  .cost-value { color: var(--navy); font-weight: 700; font-size: 14px; }
-  .cost-row.total {
-    background: var(--navy);
-  }
-  .cost-row.total .cost-label { color: #fff; font-weight: 700; }
-  .cost-row.total .cost-value { color: var(--gold); }
+/* Cost table */
+.cost-table {
+  margin-top: 16px; border: 1.5px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--white); box-shadow: var(--sh-sm);
+}
+.cost-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 13px 18px; border-bottom: 1px solid var(--border);
+}
+.cost-row:last-child { border-bottom: none; }
+.cost-label { color: var(--body); font-size: 14px; }
+.cost-value { color: var(--ink); font-weight: 700; font-size: 14px; }
+.cost-row.total { background: var(--ink); }
+.cost-row.total .cost-label { color: rgba(255,255,255,0.7); font-weight: 600; }
+.cost-row.total .cost-value { color: var(--gold); }
 
-  .flag-list, .strategy-list {
-    margin-top: 14px;
-    display: grid;
-    gap: 10px;
-  }
-  .flag-item, .strategy-item {
-    border-radius: 8px;
-    padding: 10px 12px;
-    border-left: 3px solid var(--line);
-    background: #fff;
-    color: #34465B;
-    font-size: 14px;
-  }
-  .strategy-item {
-    background: #F3F8FF;
-    border-left-color: #B3C8E3;
-  }
-  .flag-item.red { border-left-color: var(--red); background: #FFF2F2; }
-  .flag-item.yellow { border-left-color: var(--orange); background: #FFF9F0; }
-  .flag-item.green { border-left-color: var(--green); background: #F2FBF4; }
+/* Flags */
+.flag-list { margin-top: 14px; display: grid; gap: 8px; }
+.flag-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--body); line-height: 1.5;
+  padding: 11px 13px; border-radius: var(--r); border: 1px solid;
+}
+.flag-item.red    { background: var(--red-bg);    border-color: var(--red-border); }
+.flag-item.yellow { background: var(--orange-bg); border-color: var(--orange-border); }
+.flag-item.green  { background: var(--green-bg);  border-color: var(--green-border); }
+.flag-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+.flag-item.red    .flag-icon { background: rgba(220,38,38,0.1);  color: var(--red); }
+.flag-item.yellow .flag-icon { background: rgba(217,119,6,0.1);  color: var(--orange); }
+.flag-item.green  .flag-icon { background: rgba(5,150,105,0.12); color: var(--green); }
+.flag-copy strong { display: block; font-size: 12px; font-weight: 700; margin-bottom: 2px; }
 
-  .cta-band {
-    margin-top: 22px;
-    border-radius: 14px;
-    background: var(--navy);
-    color: #fff;
-    padding: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .cta-button {
-    background: var(--gold);
-    color: #fff;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .cta-button:hover { background: var(--gold-light); }
+/* Strategy panels */
+.strategy-list { margin-top: 14px; display: grid; gap: 10px; }
+.strategy-panel {
+  border: 1.5px solid var(--border); border-radius: var(--r-lg);
+  background: var(--white); overflow: hidden; box-shadow: var(--sh-sm);
+}
+.strategy-panel summary {
+  list-style: none; cursor: pointer; padding: 14px 18px;
+  font-weight: 700; font-size: 14px; color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: background .15s; user-select: none;
+}
+.strategy-panel summary:hover { background: var(--surface); }
+.strategy-panel summary::-webkit-details-marker { display: none; }
+.strategy-chevron { color: var(--faint); transition: transform .2s; }
+.strategy-panel[open] .strategy-chevron { transform: rotate(180deg); }
+.strategy-panel-body {
+  border-top: 1px solid var(--border); padding: 14px 18px;
+  display: grid; gap: 10px; background: var(--surface);
+}
+.strategy-step {
+  color: var(--body); font-size: 14px; line-height: 1.65;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.strategy-step::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); margin-top: 8px; flex-shrink: 0;
+}
 
-  footer {
-    border-top: 1px solid var(--line);
-    color: #6E88A7;
-    font-size: 13px;
-    padding: 20px 0 34px;
-  }
+/* Strategy item (used by renderList) */
+.strategy-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 10px 14px;
+  color: var(--body); font-size: 14px; line-height: 1.6;
+}
 
-  @media (max-width: 920px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .grid-2 { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    .nav-links { display: none; }
-    .metric-grid { grid-template-columns: 1fr; }
-  }
+/* Bottom line / CTA band */
+.bottom-band {
+  margin-top: 20px; background: var(--ink);
+  border-radius: var(--r-lg); padding: 22px 24px;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 14px;
+}
+.bottom-band-label { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5); margin-bottom: 6px; letter-spacing: 0.5px; }
+#bottom-line { color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.6; max-width: 480px; }
+.cta-button {
+  display: inline-block; background: var(--gold); color: #fff;
+  font-size: 14px; font-weight: 700; padding: 11px 20px;
+  border-radius: var(--r); transition: background .15s; white-space: nowrap;
+}
+.cta-button:hover { background: var(--gold-dark); }
+
+/* Sub-section labels */
+.sub-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 10px;
+}
+
+/* FOOTER */
+footer { background: var(--white); border-top: 1px solid var(--border); padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-wordmark { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+.footer-tagline { font-size: 10px; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { color: var(--faint); font-size: 13px; transition: color .15s; }
+.footer-links a:hover { color: var(--muted); }
+.footer-copy { color: var(--faint); font-size: 12px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .page-hero-inner, .grid-2 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 620px) {
+  .container, .nav-inner { padding: 0 20px; }
+  h1 { letter-spacing: -1.5px; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .verdict-head { font-size: 20px; padding: 16px 18px; gap: 10px; }
+  .verdict-icon { width: 40px; height: 40px; font-size: 16px; }
+}
 </style>
 </head>
 <body>
+
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="Seided%20Landing%20Page.html">
-      <div class="mark">
-        <svg viewBox="0 0 24 20" width="18" height="16" fill="none">
-          <path d="M12 1L23 19H1L12 1Z" stroke="white" stroke-width="2.2" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <div>
-        <div class="brand-title">Seided</div>
-        <div class="brand-sub">100% Buyer-Side</div>
-      </div>
+    <a class="nav-logo" href="Seided%20Landing%20Page.html">
+      <svg viewBox="0 0 28 24" fill="none" width="24" height="20">
+        <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-wordmark">Seided</div>
     </a>
     <div class="nav-links">
       <a href="Seided%20Landing%20Page.html">Home</a>
       <a href="Seided%20About%20Company.html">About Company</a>
       <a href="Seided%20About%20Me.html">About Me</a>
+      <a href="Seided%20Methodology.html">Methodology</a>
     </div>
+    <a class="nav-cta" href="Seided%20Landing%20Page.html#pricing">Try Seided</a>
   </div>
 </nav>
 
-<section class="hero">
+<section class="page-hero">
   <div class="container">
-    <div class="hero-grid">
+    <div class="page-hero-inner">
       <div>
-        <div class="eyebrow">Deal Breakdown</div>
+        <div class="page-eyebrow"><span class="page-eyebrow-dot"></span>Deal Breakdown</div>
         <h1>Seided Property Report</h1>
-        <p class="hero-sub">A buyer-side report with pricing context, monthly cost reality, red flags, and negotiation guidance.</p>
+        <p class="page-sub">A buyer-side report with pricing context, monthly cost reality, red flags, and negotiation guidance.</p>
         <div class="demo-note">Demo notice: this report is a preview artifact and not yet a full production-grade underwriting product.</div>
         <div id="checkout-banner" class="status-banner">Demo checkout completed. This preview report has been unlocked.</div>
       </div>
-      <div class="hero-card">
-        <div class="hero-row">
-          <div class="hero-label">Report Source</div>
-          <div id="meta-source" class="hero-value">Sample</div>
+      <div class="hero-meta-card">
+        <div class="meta-row">
+          <span class="meta-label">Report Source</span>
+          <span id="meta-source" class="meta-value">Sample</span>
         </div>
-        <div class="hero-row">
-          <div class="hero-label">Generated</div>
-          <div id="meta-generated" class="hero-value">--</div>
+        <div class="meta-row">
+          <span class="meta-label">Generated</span>
+          <span id="meta-generated" class="meta-value">--</span>
         </div>
-        <div class="hero-row">
-          <div class="hero-label">Report ID</div>
-          <div id="meta-report-id" class="hero-value">--</div>
+        <div class="meta-row">
+          <span class="meta-label">Report ID</span>
+          <span id="meta-report-id" class="meta-value">--</span>
         </div>
       </div>
     </div>
@@ -348,62 +327,126 @@
 </section>
 
 <main class="container">
-  <section class="section">
-    <div class="section-label">Property</div>
+
+  <section class="report-section">
+    <div class="section-eyebrow">Property</div>
     <h2 id="property-address">--</h2>
-    <p class="muted" id="property-meta">--</p>
-    <div class="grid-2" style="margin-top:18px">
+    <p class="prop-meta muted" id="property-meta">--</p>
+    <div class="grid-2">
       <div class="metric-grid">
         <div class="metric"><div class="metric-label">Listing Price</div><div class="metric-value" id="metric-price">--</div></div>
         <div class="metric"><div class="metric-label">Price vs Market</div><div class="metric-value" id="metric-price-vs">--</div></div>
+        <div class="metric"><div class="metric-label">Fair Value Range</div><div class="metric-value" id="metric-fair-range">--</div></div>
+        <div class="metric"><div class="metric-label">Confidence</div><div class="metric-value" id="metric-confidence">--</div></div>
         <div class="metric"><div class="metric-label">Neighborhood Trend</div><div class="metric-value" id="metric-trend">--</div></div>
         <div class="metric"><div class="metric-label">Rental Estimate</div><div class="metric-value" id="metric-rent">--</div></div>
+        <div class="metric"><div class="metric-label">Offer Range</div><div class="metric-value" id="metric-offer-range">--</div></div>
+        <div class="metric"><div class="metric-label">Walk-Away Price</div><div class="metric-value" id="metric-walk-away">--</div></div>
       </div>
       <div>
-        <div class="section-label">Verdict</div>
+        <div class="section-eyebrow">Verdict</div>
         <div class="verdict">
-          <div id="verdict-head" class="verdict-head" style="background:var(--orange)">VERDICT: NEGOTIATE</div>
+          <div id="verdict-head" class="verdict-head" style="background:var(--orange)">
+            <span class="verdict-icon">!</span>
+            <span class="verdict-label">VERDICT: NEGOTIATE</span>
+          </div>
           <div id="verdict-body" class="verdict-body">--</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-label">Monthly Cost</div>
+  <section class="report-section" style="background:var(--surface); margin:0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-eyebrow">Monthly Cost</div>
     <h2>What this home really costs per month</h2>
     <div id="cost-table" class="cost-table"></div>
   </section>
 
-  <section class="section">
-    <div class="section-label">Risk & Strategy</div>
+  <section class="report-section">
+    <div class="section-eyebrow">Risk &amp; Strategy</div>
     <h2>Red flags and negotiation plan</h2>
     <div class="grid-2">
       <div>
-        <div class="muted">Flags to watch</div>
+        <div class="sub-label">Flags to watch</div>
         <div id="flag-list" class="flag-list"></div>
       </div>
       <div>
-        <div class="muted">Suggested negotiation steps</div>
+        <div class="sub-label">Suggested negotiation steps</div>
         <div id="strategy-list" class="strategy-list"></div>
       </div>
     </div>
-    <div class="cta-band">
+    <div class="bottom-band">
       <div>
-        <div style="font-size:18px; font-weight:800; margin-bottom:4px">Bottom line</div>
-        <div id="bottom-line" style="color:#C3D4E5">--</div>
+        <div class="bottom-band-label">Bottom Line</div>
+        <div id="bottom-line">--</div>
       </div>
       <a class="cta-button" href="Seided%20Landing%20Page.html">Run New Analysis</a>
     </div>
   </section>
+
+  <section class="report-section" style="background:var(--surface); margin:0 -32px; padding-left:32px; padding-right:32px;">
+    <div class="section-eyebrow">Trust Notes</div>
+    <h2>Assumptions, limits, and data confidence</h2>
+    <div class="grid-2">
+      <div>
+        <div class="sub-label">Assumptions</div>
+        <div id="assumptions-list"></div>
+      </div>
+      <div>
+        <div class="sub-label">Limitations / data gaps</div>
+        <div id="limitations-list" class="flag-list"></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div>
+        <div class="sub-label">Decision trace</div>
+        <div id="decision-trace-list"></div>
+      </div>
+      <div>
+        <div class="sub-label">Source trace</div>
+        <div id="source-trace-list"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="container">© 2026 Seided. Demo report preview in active development.</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 28 24" fill="none" width="20" height="17">
+          <path d="M14 2L26 22H2L14 2Z" stroke="#C8A84B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="footer-wordmark">Seided</div>
+          <div class="footer-tagline">100% Buyer-Side AI</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="Seided%20Landing%20Page.html">Home</a>
+        <a href="Seided%20About%20Company.html">About Company</a>
+        <a href="Seided%20About%20Me.html">About Me</a>
+        <a href="Seided%20Methodology.html">Methodology</a>
+        <a href="mailto:hello@seided.ai">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Seided · Demo build</div>
+    </div>
+  </div>
 </footer>
 
 <script>
-const API_BASE = window.SEIDED_API_BASE || ((window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? "http://127.0.0.1:63932" : window.location.origin);
+let API_BASE = window.SEIDED_API_BASE || localStorage.getItem("seided_api_base") || ((window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? "http://127.0.0.1:63932" : window.location.origin);
+const API_CANDIDATES = Array.from(new Set([
+  API_BASE,
+  "http://127.0.0.1:63932",
+  "http://127.0.0.1:63931",
+  "http://127.0.0.1:5000",
+  "http://localhost:63932",
+  "http://localhost:63931",
+  "http://localhost:5000"
+].filter(Boolean)));
+let apiBasePromise = null;
 
 const FALLBACK_REPORT = {
   report_id: "fallback-sample",
@@ -430,7 +473,7 @@ const FALLBACK_REPORT = {
   },
   quick_price_check: {
     price_vs_market: "Overpriced by ~6%",
-    neighborhood_trend: "Appreciating",
+    neighborhood_trend: "Appreciating"
   },
   rental_estimate: "$1,900-$2,100/mo",
   full_analysis: {
@@ -447,19 +490,111 @@ const FALLBACK_REPORT = {
       "Set a hard walk-away number and hold it."
     ],
     bottom_line: "This can be a strong buy if negotiated. Do not pay full ask without concessions."
+  },
+  canonical: {
+    analysis_status: "VERDICT",
+    confidence: { level: "MEDIUM", score: 72 },
+    fair_value_range: { low_formatted: "$325,000", high_formatted: "$338,000" },
+    offer_range: { low_formatted: "$329,000", high_formatted: "$336,000" },
+    walk_away_price: { formatted: "$340,000" },
+    assumptions: [
+      "Demo assumptions are used when buyer income/cash inputs are missing.",
+      "Comparable set may be synthetic in demo mode."
+    ],
+    limitations: [
+      "This is a demo preview and not a full production underwriting package."
+    ],
+    data_gaps: [],
+    decision_trace: [
+      { rule: "pricing_bucket", result: "NEGOTIATE", details: { price_vs_fair_value_pct: 6.0 } },
+      { rule: "affordability_guard", result: "no_override", details: { housing_cost_ratio: 33.4 } }
+    ],
+    source_trace: [
+      { section: "listing_facts", source: "demo_seed", reliability_score: 62 },
+      { section: "comp_set", source: "demo_seed_comps", reliability_score: 58 },
+      { section: "recommendation", source: "deterministic_rules", reliability_score: 72 }
+    ]
   }
 };
+
+function withTimeout(ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return { signal: ctrl.signal, done: () => clearTimeout(timer) };
+}
+
+async function pingApi(base) {
+  const timeout = withTimeout(1200);
+  try {
+    const response = await fetch(base + "/api/health", { method: "GET", signal: timeout.signal });
+    return response.ok;
+  } catch (_) {
+    return false;
+  } finally {
+    timeout.done();
+  }
+}
+
+async function ensureApiBase(force) {
+  if (!force && apiBasePromise) return apiBasePromise;
+
+  apiBasePromise = (async () => {
+    if (!force) {
+      const ok = await pingApi(API_BASE);
+      if (ok) return API_BASE;
+    }
+    for (let i = 0; i < API_CANDIDATES.length; i += 1) {
+      const candidate = API_CANDIDATES[i];
+      if (!candidate) continue;
+      const ok = await pingApi(candidate);
+      if (ok) {
+        API_BASE = candidate;
+        localStorage.setItem("seided_api_base", API_BASE);
+        return API_BASE;
+      }
+    }
+    return API_BASE;
+  })();
+
+  return apiBasePromise;
+}
 
 function toText(value, fallback = "--") {
   if (value === null || value === undefined || value === "") return fallback;
   return String(value);
 }
 
+function formatPct(value, fallback = "N/A") {
+  if (value === null || value === undefined || value === "") return fallback;
+  const n = Number(value);
+  if (Number.isNaN(n)) return fallback;
+  const abs = Math.abs(n).toFixed(1);
+  if (n > 0) return `Overpriced by ~${abs}%`;
+  if (n < 0) return `Below market by ~${abs}%`;
+  return "Roughly in line with market";
+}
+
 function verdictColor(verdict) {
   const v = String(verdict || "").toUpperCase();
   if (v === "BUY") return "var(--green)";
-  if (v === "WALK AWAY") return "var(--red)";
+  if (v === "WALK AWAY" || v === "WALK") return "var(--red)";
+  if (v === "INSUFFICIENT DATA" || v === "INSUFFICIENT_DATA") return "var(--navy)";
   return "var(--orange)";
+}
+
+function verdictIcon(verdict) {
+  const v = String(verdict || "").toUpperCase();
+  if (v === "BUY") return "✓";
+  if (v === "WALK AWAY" || v === "WALK") return "×";
+  if (v === "INSUFFICIENT DATA" || v === "INSUFFICIENT_DATA") return "?";
+  return "!";
+}
+
+function mapVerdictToLegacy(verdict) {
+  const v = String(verdict || "").toUpperCase();
+  if (v === "WALK") return "WALK AWAY";
+  if (v === "INSUFFICIENT_DATA") return "INSUFFICIENT DATA";
+  return v || "NEGOTIATE";
 }
 
 function flagClass(severity) {
@@ -469,17 +604,158 @@ function flagClass(severity) {
   return "yellow";
 }
 
+function flagTitle(severity) {
+  const s = String(severity || "").toLowerCase();
+  if (s === "red") return "Priority risk";
+  if (s === "green") return "Helpful offset";
+  return "Watch item";
+}
+
+function flagIcon(severity) {
+  const s = String(severity || "").toLowerCase();
+  if (s === "green") return "✓";
+  return "!";
+}
+
+function buildStrategySections(steps) {
+  const items = Array.isArray(steps) ? steps.filter(Boolean) : [];
+  return [
+    {
+      title: "Quick Wins",
+      items: items.slice(0, 2).length ? items.slice(0, 2) : ["No quick-win tactics were returned."],
+    },
+    {
+      title: "Timeline Strategy",
+      items: items.slice(2, 4).length ? items.slice(2, 4) : ["No timing-specific negotiation guidance was returned."],
+    },
+    {
+      title: "Contingencies",
+      items: items.slice(4).length ? items.slice(4) : ["No contingency guidance was returned."],
+    }
+  ];
+}
+
+function metricValue(metrics, metricName) {
+  if (!Array.isArray(metrics)) return null;
+  for (let i = 0; i < metrics.length; i += 1) {
+    if (metrics[i] && metrics[i].metric_name === metricName) return metrics[i].value;
+  }
+  return null;
+}
+
 function mapAnalysisResponseToReport(lastAnalysis) {
   const response = lastAnalysis && lastAnalysis.response ? lastAnalysis.response : {};
+  const listingFacts = response.listing_facts || {};
+  const propertyIdentity = response.property_identity || {};
+  const recommendation = response.recommendation || {};
+  const canonicalMonthly = response.monthly_cost || {};
+  const canonical = {
+    analysis_status: response.analysis_status,
+    confidence: response.confidence || {},
+    fair_value_range: response.fair_value_range || {},
+    offer_range: response.offer_range || null,
+    walk_away_price: response.walk_away_price || null,
+    assumptions: Array.isArray(response.assumptions) ? response.assumptions : [],
+    limitations: Array.isArray(response.limitations) ? response.limitations : [],
+    data_gaps: Array.isArray(response.data_gaps) ? response.data_gaps : [],
+    source_trace: Array.isArray(response.source_trace) ? response.source_trace : [],
+    decision_trace: Array.isArray(response.decision_trace) ? response.decision_trace : [],
+    metrics: Array.isArray(response.metrics) ? response.metrics : []
+  };
+
+  const property = response.property || {
+    address: propertyIdentity.address,
+    listing_price_formatted: listingFacts.listing_price_formatted,
+    property_type: listingFacts.property_type || propertyIdentity.property_type,
+    beds: listingFacts.beds,
+    baths: listingFacts.baths,
+    sqft: listingFacts.sqft,
+    year_built: listingFacts.year_built,
+    days_on_market: listingFacts.days_on_market
+  };
+
+  let monthly = response.monthly_costs || {};
+  if ((!monthly || !Array.isArray(monthly.breakdown)) && canonicalMonthly) {
+    monthly = {
+      total_monthly_formatted: canonicalMonthly.base_total_monthly_formatted || canonicalMonthly.housing_total_monthly_formatted,
+      breakdown: Array.isArray(canonicalMonthly.base_breakdown) ? canonicalMonthly.base_breakdown.slice() : []
+    };
+    if (canonicalMonthly.repair_reserve_monthly) {
+      monthly.breakdown.push({
+        label: "Repair reserve (est.)",
+        amount_formatted: `$${Number(canonicalMonthly.repair_reserve_monthly).toLocaleString()}`
+      });
+    }
+  }
+
+  const quick = response.quick_price_check || {
+    price_vs_market: formatPct(response.price_vs_market_pct),
+    neighborhood_trend: (response.neighborhood_signals && response.neighborhood_signals.trend) || "N/A"
+  };
+
+  const full = response.full_analysis || {
+    verdict: mapVerdictToLegacy(recommendation.verdict),
+    verdict_explanation: recommendation.verdict_explanation,
+    red_flags: Array.isArray(response.risk_flags) ? response.risk_flags : [],
+    negotiation_strategy: Array.isArray(response.negotiation_strategy) ? response.negotiation_strategy : [],
+    bottom_line: recommendation.verdict_explanation
+  };
+
+  const derivedRent = metricValue(canonical.metrics, "investor_student_distortion_index") !== null
+    ? response.rental_estimate
+    : response.rental_estimate;
+
   return {
     report_id: "live-" + Date.now(),
     generated_at: lastAnalysis && lastAnalysis.saved_at ? lastAnalysis.saved_at : new Date().toISOString(),
-    property: response.property || {},
-    monthly_costs: response.monthly_costs || {},
-    quick_price_check: response.quick_price_check || {},
-    rental_estimate: response.rental_estimate,
-    full_analysis: response.full_analysis || {},
+    property: property,
+    monthly_costs: monthly,
+    quick_price_check: quick,
+    rental_estimate: derivedRent,
+    full_analysis: full,
+    canonical: canonical
   };
+}
+
+function renderList(containerId, items, className, emptyText) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  if (!Array.isArray(items) || !items.length) {
+    el.innerHTML = `<div class="${className}">${emptyText}</div>`;
+    return;
+  }
+  items.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = className;
+    row.textContent = `${idx + 1}. ${toText(item, "Unavailable")}`;
+    el.appendChild(row);
+  });
+}
+
+function detailSummary(details) {
+  if (!details || typeof details !== "object") return "";
+  const keys = Object.keys(details).slice(0, 3);
+  if (!keys.length) return "";
+  const parts = keys.map(key => `${key}=${toText(details[key], "n/a")}`);
+  return " (" + parts.join("; ") + ")";
+}
+
+function decisionTraceText(item) {
+  if (!item || typeof item !== "object") return "Decision rule trace unavailable.";
+  const rule = toText(item.rule, "rule");
+  const result = toText(item.result, "result");
+  return `${rule} -> ${result}${detailSummary(item.details)}`;
+}
+
+function sourceTraceText(item) {
+  if (!item || typeof item !== "object") return "Source trace entry unavailable.";
+  const section = toText(item.section, "section");
+  const source = toText(item.source, "unknown");
+  const score = item.reliability_score === null || item.reliability_score === undefined
+    ? ""
+    : ` (${Math.round(Number(item.reliability_score))}/100)`;
+  const url = item.source_url ? ` · ${item.source_url}` : "";
+  return `${section}: ${source}${score}${url}`;
 }
 
 function renderReport(report, sourceLabel) {
@@ -487,22 +763,37 @@ function renderReport(report, sourceLabel) {
   const monthly = report.monthly_costs || {};
   const full = report.full_analysis || {};
   const quick = report.quick_price_check || {};
+  const canonical = report.canonical || {};
+  const fair = canonical.fair_value_range || {};
+  const confidence = canonical.confidence || {};
+  const offer = canonical.offer_range || {};
+  const walkAway = canonical.walk_away_price || {};
 
   document.getElementById("meta-source").textContent = sourceLabel;
   document.getElementById("meta-generated").textContent = new Date(report.generated_at || Date.now()).toLocaleString();
   document.getElementById("meta-report-id").textContent = toText(report.report_id, "n/a");
 
   document.getElementById("property-address").textContent = toText(property.address, "Address unavailable");
-  const meta = `${toText(property.property_type, "Residential")} · ${toText(property.beds, "?")}bd/${toText(property.baths, "?")}ba · ${toText(property.sqft, "N/A")} sqft · Built ${toText(property.year_built, "N/A")}`;
+  const meta = `${toText(property.property_type, "Residential")} · ${toText(property.beds, "?")}bd/${toText(property.baths, "?")}ba · ${toText(property.sqft, "N/A")} sqft · Built ${toText(property.year_built, "N/A")} · DOM ${toText(property.days_on_market, "N/A")}`;
   document.getElementById("property-meta").textContent = meta;
+
   document.getElementById("metric-price").textContent = toText(property.listing_price_formatted, "N/A");
   document.getElementById("metric-price-vs").textContent = toText(quick.price_vs_market, "N/A");
   document.getElementById("metric-trend").textContent = toText(quick.neighborhood_trend, "N/A");
   document.getElementById("metric-rent").textContent = toText(report.rental_estimate, "N/A");
+  document.getElementById("metric-fair-range").textContent = fair.low_formatted && fair.high_formatted ? `${fair.low_formatted} - ${fair.high_formatted}` : "N/A";
+
+  const confidenceLabel = confidence.level ? `${confidence.level}${confidence.score !== undefined ? ` (${confidence.score})` : ""}` : "N/A";
+  const analysisStatus = toText(canonical.analysis_status, "VERDICT").replace(/_/g, " ");
+  document.getElementById("metric-confidence").textContent = `${confidenceLabel} · ${analysisStatus}`;
+
+  document.getElementById("metric-offer-range").textContent = offer.low_formatted && offer.high_formatted ? `${offer.low_formatted} - ${offer.high_formatted}` : "See strategy";
+  document.getElementById("metric-walk-away").textContent = toText(walkAway.formatted, "N/A");
 
   const verdict = toText(full.verdict, "NEGOTIATE");
   const verdictHead = document.getElementById("verdict-head");
-  verdictHead.textContent = `VERDICT: ${verdict}`;
+  const verdictLabel = verdict === "WALK" ? "WALK AWAY" : verdict;
+  verdictHead.innerHTML = `<span class="verdict-icon">${verdictIcon(verdict)}</span><span class="verdict-label">${verdictLabel}</span>`;
   verdictHead.style.background = verdictColor(verdict);
   document.getElementById("verdict-body").textContent = toText(full.verdict_explanation, "No verdict explanation available.");
 
@@ -513,9 +804,10 @@ function renderReport(report, sourceLabel) {
     costTable.innerHTML = '<div class="cost-row"><div class="cost-label">No cost breakdown available</div><div class="cost-value">--</div></div>';
   } else {
     breakdown.forEach(row => {
+      const amount = row.amount_formatted !== undefined ? row.amount_formatted : row.amount;
       const el = document.createElement("div");
       el.className = "cost-row";
-      el.innerHTML = `<div class="cost-label">${toText(row.label, "Item")}</div><div class="cost-value">${toText(row.amount_formatted, "--")}</div>`;
+      el.innerHTML = `<div class="cost-label">${toText(row.label, "Item")}</div><div class="cost-value">${toText(amount, "--")}</div>`;
       costTable.appendChild(el);
     });
     const total = document.createElement("div");
@@ -528,31 +820,73 @@ function renderReport(report, sourceLabel) {
   flagsEl.innerHTML = "";
   const flags = Array.isArray(full.red_flags) ? full.red_flags : [];
   if (!flags.length) {
-    flagsEl.innerHTML = '<div class="flag-item yellow">No risk flags returned.</div>';
+    flagsEl.innerHTML = '<div class="flag-item yellow"><span class="flag-icon">!</span><div class="flag-copy"><strong>Coverage note</strong>No risk flags returned.</div></div>';
   } else {
-    flags.forEach(flag => {
-      const el = document.createElement("div");
-      el.className = "flag-item " + flagClass(flag.severity);
-      el.textContent = `${toText(flag.text, "Flag unavailable")}`;
-      flagsEl.appendChild(el);
+    flags.slice(0, 5).forEach(flag => {
+      const row = document.createElement("div");
+      row.className = "flag-item " + flagClass(flag.severity);
+      row.innerHTML = `<span class="flag-icon">${flagIcon(flag.severity)}</span><div class="flag-copy"><strong>${flagTitle(flag.severity)}</strong>${toText(flag.text, "Flag unavailable")}</div>`;
+      flagsEl.appendChild(row);
     });
   }
 
   const strategyEl = document.getElementById("strategy-list");
   strategyEl.innerHTML = "";
   const strategy = Array.isArray(full.negotiation_strategy) ? full.negotiation_strategy : [];
-  if (!strategy.length) {
-    strategyEl.innerHTML = '<div class="strategy-item">No negotiation strategy returned.</div>';
+  buildStrategySections(strategy).forEach((section, idx) => {
+    const panel = document.createElement("details");
+    panel.className = "strategy-panel";
+    if (idx === 0) panel.open = true;
+    const stepsMarkup = section.items.map(step => `<div class="strategy-step">${step}</div>`).join("");
+    panel.innerHTML = `<summary>${section.title}<span class="strategy-chevron">⌄</span></summary><div class="strategy-panel-body">${stepsMarkup}</div>`;
+    strategyEl.appendChild(panel);
+  });
+
+  document.getElementById("bottom-line").textContent = toText(full.bottom_line, "No bottom-line summary returned.");
+
+  const assumptions = Array.isArray(canonical.assumptions) ? canonical.assumptions : [];
+  renderList("assumptions-list", assumptions, "strategy-item", "No assumptions were returned.");
+
+  const limits = Array.isArray(canonical.limitations) ? canonical.limitations.slice() : [];
+  const gaps = Array.isArray(canonical.data_gaps) ? canonical.data_gaps : [];
+  gaps.forEach(gap => limits.push("Data gap: " + String(gap).replace(/_/g, " ")));
+  const limitEl = document.getElementById("limitations-list");
+  limitEl.innerHTML = "";
+  if (!limits.length) {
+    limitEl.innerHTML = '<div class="flag-item green">No major limitations were reported.</div>';
   } else {
-    strategy.forEach((step, idx) => {
-      const el = document.createElement("div");
-      el.className = "strategy-item";
-      el.textContent = `${idx + 1}. ${step}`;
-      strategyEl.appendChild(el);
+    limits.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "flag-item yellow";
+      row.textContent = item;
+      limitEl.appendChild(row);
     });
   }
 
-  document.getElementById("bottom-line").textContent = toText(full.bottom_line, "No bottom-line summary returned.");
+  const decisionTrace = Array.isArray(canonical.decision_trace) ? canonical.decision_trace : [];
+  renderList(
+    "decision-trace-list",
+    decisionTrace.map(decisionTraceText),
+    "strategy-item",
+    "No decision rule overrides were recorded."
+  );
+
+  const sourceTrace = Array.isArray(canonical.source_trace) ? canonical.source_trace : [];
+  renderList(
+    "source-trace-list",
+    sourceTrace.map(sourceTraceText),
+    "strategy-item",
+    "No source trace entries were returned."
+  );
+}
+
+async function trackView() {
+  const base = await ensureApiBase(false);
+  fetch(`${base}/api/track`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event: "sample_report_viewed", properties: { page: "sample_report" } })
+  }).catch(() => undefined);
 }
 
 async function loadReport() {
@@ -572,11 +906,12 @@ async function loadReport() {
     } catch (_) {}
   }
 
+  const base = await ensureApiBase(false);
   try {
-    const response = await fetch(`${API_BASE}/api/reports/sample`);
-    const data = await response.json();
-    if (response.ok) {
-      renderReport(data, "API Sample");
+    const response = await fetch(`${base}/api/reports/sample`);
+    const data = await response.json().catch(() => null);
+    if (response.ok && data) {
+      renderReport({ ...data, canonical: data.canonical || {} }, "API Sample");
       return;
     }
   } catch (_) {}
@@ -584,13 +919,9 @@ async function loadReport() {
   renderReport(FALLBACK_REPORT, "Built-in Fallback");
 }
 
-fetch(`${API_BASE}/api/track`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ event: "sample_report_viewed", properties: { page: "sample_report" } })
-}).catch(() => undefined);
-
-loadReport();
+ensureApiBase(false).catch(() => undefined);
+trackView().catch(() => undefined);
+loadReport().catch(() => renderReport(FALLBACK_REPORT, "Built-in Fallback"));
 </script>
 </body>
 </html>

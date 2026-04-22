@@ -1,24 +1,33 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const NAVY = "#1B3A6B";
-const GOLD = "#C8A84B";
-const LIGHT_BLUE = "#EAF2FB";
-const GREEN = "#1E7D34";
-const RED = "#C0392B";
-const ORANGE = "#D35400";
-const API_BASE = (typeof window !== "undefined" && window.SEIDED_API_BASE) || ((typeof window !== "undefined" && (window.location.protocol === "file:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) ? "http://127.0.0.1:63932" : (typeof window !== "undefined" ? window.location.origin : ""));
+const API_BASE =
+  (typeof window !== "undefined" && window.SEIDED_API_BASE) ||
+  (typeof window !== "undefined" &&
+  (window.location.protocol === "file:" ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1")
+    ? "http://127.0.0.1:63932"
+    : typeof window !== "undefined"
+      ? window.location.origin
+      : "");
 
-// ─── Sample Analysis Data ────────────────────────────────────────────────────
+const verdictStyles = {
+  BUY: "bg-emerald-50 border-emerald-400 text-emerald-900",
+  NEGOTIATE: "bg-amber-50 border-amber-400 text-amber-900",
+  WALK: "bg-rose-50 border-rose-400 text-rose-900",
+  INSUFFICIENT_DATA: "bg-slate-100 border-slate-300 text-slate-800",
+};
+
 const SAMPLE_ANALYSIS = {
   address: "412 Magnolia Drive, Auburn, AL 36830",
   listingPrice: "$349,000",
   propertyType: "Single Family",
-  bedBath: "3 bed / 2 bath  ·  1,820 sq ft",
+  bedBath: "3 bed / 2 bath · 1,820 sq ft",
   yearBuilt: "2007",
   daysOnMarket: "14 days",
   verdict: "NEGOTIATE",
-  verdictColor: ORANGE,
-  verdictExplanation: "This home is priced 6% above comparable sales in the zip code. It's a solid property but the seller has room to move — we recommend offering $329,000 with a home warranty request.",
+  verdictExplanation:
+    "This home is potentially workable only with disciplined terms. Comparable sales suggest the seller has room to move, but the price still needs support from stronger concessions.",
   monthlyCosts: [
     { label: "Principal & Interest (6.8%, 30yr)", amount: "$1,834" },
     { label: "Property Taxes (est.)", amount: "$292" },
@@ -34,21 +43,85 @@ const SAMPLE_ANALYSIS = {
   neighborhoodTrend: "Appreciating ↑",
   recentComps: "$318,000 – $337,000",
   flags: [
-    { icon: "🔴", text: "Listed 6% above the highest comp in this zip in the last 90 days.", color: RED },
-    { icon: "🟡", text: "Original roof from 2007 — budget $8,000–$12,000 for replacement in next 3–5 years.", color: ORANGE },
-    { icon: "🟡", text: "Located in a flood zone AE — verify flood insurance cost ($900–$1,400/yr).", color: ORANGE },
-    { icon: "🟢", text: "New HVAC system installed 2023. Water heater replaced 2021.", color: GREEN },
-    { icon: "🟢", text: "Strong school ratings (Auburn City Schools, 8/10). Strong resale factor.", color: GREEN },
+    {
+      title: "Price above comps",
+      text: "Listed 6% above the highest recent comp in this micro-market.",
+      severity: "red",
+      icon: "alert",
+    },
+    {
+      title: "Roof replacement window",
+      text: "Original roof from 2007 suggests near-term capex pressure in the next 3–5 years.",
+      severity: "yellow",
+      icon: "wrench",
+    },
+    {
+      title: "Flood insurance check",
+      text: "Flood zone AE means insurance cost should be verified before you underwrite monthly payment confidence.",
+      severity: "yellow",
+      icon: "flood",
+    },
+    {
+      title: "HVAC updated",
+      text: "HVAC installed in 2023 lowers near-term system replacement risk.",
+      severity: "green",
+      icon: "check",
+    },
   ],
   negotiationStrategy: [
-    "Open at $329,000 (5.7% below ask) — justified by comp data.",
-    "Request seller pay $5,000 in closing costs.",
-    "Ask for a home warranty ($600–$800 value) given roof age.",
-    "Include an inspection contingency — leverage roof and potential flood zone findings.",
-    "If seller counters above $340,000, walk. The numbers stop working.",
+    "Anchor the opening offer below ask using comp-supported pricing, not emotion.",
+    "Request closing-cost credits tied directly to the capex and flood-risk items.",
+    "Use timing leverage if the seller has already stretched beyond local comp support.",
+    "Keep inspection and financing contingencies intact through final pricing.",
+    "If seller terms move beyond your cap, walk quickly and preserve optionality.",
   ],
-  bottomLine: "This is a livable home in a good neighborhood, but the price doesn't reflect the market. Come in at $329,000 with a home warranty ask. If they meet you there, it's a fair deal. Don't pay ask.",
+  bottomLine:
+    "This home could work, but only if the price and concessions tighten around the risk profile. If the seller stays stubborn, your downside grows faster than your upside.",
 };
+
+function MotionStyles() {
+  return (
+    <style>{`
+      @keyframes seided-fade-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes seided-pulse-glow {
+        0%, 100% { box-shadow: 0 0 0 rgba(200,168,75,0); }
+        50% { box-shadow: 0 0 0 10px rgba(200,168,75,0.12); }
+      }
+      @keyframes seided-shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+      @keyframes seided-check-in {
+        0% { opacity: 0; transform: scale(.85); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      .animate-seided-fade-up {
+        animation: seided-fade-up .45s cubic-bezier(.22,1,.36,1);
+      }
+      .animate-seided-glow {
+        animation: seided-pulse-glow 1.8s ease-in-out infinite;
+      }
+      .animate-seided-check {
+        animation: seided-check-in .25s ease-out;
+      }
+      .seided-shimmer {
+        position: relative;
+        overflow: hidden;
+      }
+      .seided-shimmer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+        animation: seided-shimmer 1.35s infinite;
+      }
+    `}</style>
+  );
+}
 
 function trackEvent(event, properties = {}) {
   fetch(`${API_BASE}/api/track`, {
@@ -58,378 +131,556 @@ function trackEvent(event, properties = {}) {
   }).catch(() => undefined);
 }
 
-function verdictToColor(verdict) {
-  const normalized = String(verdict || "").toUpperCase();
-  if (normalized === "BUY") return GREEN;
-  if (normalized === "WALK AWAY" || normalized === "PASS") return RED;
-  return ORANGE;
-}
-
-function severityToColor(severity) {
-  const normalized = String(severity || "").toLowerCase();
-  if (normalized === "red") return RED;
-  if (normalized === "green") return GREEN;
-  return ORANGE;
+function normalizeVerdict(rawVerdict) {
+  const normalized = String(rawVerdict || "").toUpperCase().replace(/\s+/g, "_");
+  if (normalized.includes("BUY")) return "BUY";
+  if (normalized.includes("WALK")) return "WALK";
+  if (normalized.includes("INSUFFICIENT")) return "INSUFFICIENT_DATA";
+  return "NEGOTIATE";
 }
 
 function severityToIcon(severity) {
   const normalized = String(severity || "").toLowerCase();
-  if (normalized === "red") return "🔴";
-  if (normalized === "green") return "🟢";
-  return "🟡";
+  if (normalized === "red") return "alert";
+  if (normalized === "green") return "check";
+  return "shield";
 }
 
-function toAmount(amount, fallback = "N/A") {
-  if (amount === undefined || amount === null) return fallback;
-  return String(amount);
+function toText(value, fallback = "N/A") {
+  return value === undefined || value === null || value === "" ? fallback : String(value);
+}
+
+function extractMonthlyRows(response) {
+  const canonical = response?.monthly_cost || {};
+  const legacy = response?.monthly_costs || {};
+  const rows = [];
+  const canonicalRows = canonical.base_breakdown || legacy.breakdown || [];
+  canonicalRows.forEach((row) => {
+    rows.push({
+      label: row.label,
+      amount: row.amount_formatted || row.amount || "N/A",
+    });
+  });
+  return rows;
+}
+
+function extractFlags(response) {
+  const canonicalFlags = response?.risk_flags || [];
+  const legacyFlags = response?.full_analysis?.red_flags || [];
+  const flags = legacyFlags.length ? legacyFlags : canonicalFlags;
+  return flags.map((flag, idx) => ({
+    title:
+      flag.title ||
+      flag.category?.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()) ||
+      `Risk Item ${idx + 1}`,
+    text: flag.text || flag.description || "Flag unavailable",
+    severity: String(flag.severity || "yellow").toLowerCase(),
+    icon: flag.icon || severityToIcon(flag.severity),
+  }));
+}
+
+function buildStrategySections(lines) {
+  const items = Array.isArray(lines) ? lines.filter(Boolean) : [];
+  if (!items.length) {
+    return [
+      {
+        title: "Quick Wins",
+        items: ["Run Pro to unlock a full negotiation plan and walk-away threshold."],
+      },
+      {
+        title: "Timeline Strategy",
+        items: ["Use listing age, price cuts, and seller urgency to pace your counters."],
+      },
+      {
+        title: "Contingencies",
+        items: ["Keep inspection and financing protections in place until pricing is justified."],
+      },
+    ];
+  }
+
+  return [
+    {
+      title: "Quick Wins",
+      items: items.slice(0, 2),
+    },
+    {
+      title: "Timeline Strategy",
+      items: items.slice(2, 4).length ? items.slice(2, 4) : ["Time counters around leverage, not emotion."],
+    },
+    {
+      title: "Contingencies",
+      items: items.slice(4).length ? items.slice(4) : ["Keep inspection and financing contingencies until the numbers are truly supportable."],
+    },
+  ];
 }
 
 function mapApiAnalysisToUi(response) {
   const property = response?.property || {};
   const quick = response?.quick_price_check || {};
-  const monthly = response?.monthly_costs || {};
-  const full = response?.full_analysis || {};
-
-  const beds = property.beds ?? "?";
-  const baths = property.baths ?? "?";
-  const sqft = property.sqft ? Number(property.sqft).toLocaleString() : "N/A";
-  const dom = property.days_on_market != null ? `${property.days_on_market} days` : "N/A";
-
-  const monthlyCosts = Array.isArray(monthly.breakdown)
-    ? monthly.breakdown.map((row) => ({
-        label: row.label,
-        amount: row.amount_formatted || `$${row.amount ?? 0}`,
-      }))
-    : [];
-
-  const flags = Array.isArray(full.red_flags)
-    ? full.red_flags.map((flag) => ({
-        icon: severityToIcon(flag?.severity),
-        text: flag?.text || "Flag unavailable",
-        color: severityToColor(flag?.severity),
-      }))
-    : [];
+  const monthly = response?.monthly_cost || {};
+  const recommendation = response?.recommendation || {};
+  const legacy = response?.full_analysis || {};
+  const verdict = normalizeVerdict(legacy.verdict || recommendation.verdict);
+  const beds = property.beds ?? response?.listing_facts?.beds ?? "?";
+  const baths = property.baths ?? response?.listing_facts?.baths ?? "?";
+  const sqftValue = property.sqft ?? response?.listing_facts?.sqft;
+  const sqft = sqftValue ? Number(sqftValue).toLocaleString() : "N/A";
+  const domValue = property.days_on_market ?? response?.listing_facts?.days_on_market;
+  const strategy = legacy.negotiation_strategy || response?.negotiation_strategy || [];
 
   return {
-    address: property.address || "Address unavailable",
-    listingPrice: property.listing_price_formatted || "Price unavailable",
-    propertyType: property.property_type || "Residential",
-    bedBath: `${beds} bed / ${baths} bath  ·  ${sqft} sq ft`,
-    yearBuilt: property.year_built || "N/A",
-    daysOnMarket: dom,
-    verdict: full.verdict || "NEGOTIATE",
-    verdictColor: verdictToColor(full.verdict),
-    verdictExplanation: full.verdict_explanation || "Upgrade to Pro to see full recommendation details.",
-    monthlyCosts: monthlyCosts,
-    totalMonthly: monthly.total_monthly_formatted || "N/A",
+    address: property.address || response?.property_identity?.address || "Address unavailable",
+    listingPrice:
+      property.listing_price_formatted ||
+      response?.listing_facts?.listing_price_formatted ||
+      "Price unavailable",
+    propertyType: property.property_type || response?.property_identity?.property_type || "Residential",
+    bedBath: `${beds} bed / ${baths} bath · ${sqft} sq ft`,
+    yearBuilt: property.year_built || response?.listing_facts?.year_built || "N/A",
+    daysOnMarket: domValue != null ? `${domValue} days` : "N/A",
+    verdict,
+    verdictExplanation:
+      legacy.verdict_explanation ||
+      recommendation.verdict_explanation ||
+      response?.message ||
+      "Run analysis to generate a Seided verdict.",
+    monthlyCosts: extractMonthlyRows(response),
+    totalMonthly:
+      monthly.total_monthly_formatted ||
+      response?.monthly_costs?.total_monthly_formatted ||
+      "N/A",
     rentalComp: response?.rental_estimate || "N/A",
     pricePerSqFt: quick.price_per_sqft || "N/A",
     areaAvgPsf: quick.area_avg_psf || "N/A",
-    priceVsMarket: quick.price_vs_market || "N/A",
+    priceVsMarket: quick.price_vs_market || toText(response?.price_vs_market_pct, "N/A"),
     neighborhoodTrend: quick.neighborhood_trend || "N/A",
-    recentComps: quick.recent_comps_range || "N/A",
-    flags: flags,
-    negotiationStrategy: full.negotiation_strategy || [],
-    bottomLine: full.bottom_line || "Run Pro to generate a full recommendation.",
+    recentComps: quick.recent_comps_range || response?.fair_value_range?.mid_formatted || "N/A",
+    flags: extractFlags(response),
+    strategySections: buildStrategySections(strategy),
+    bottomLine:
+      legacy.bottom_line ||
+      legacy.verdict_explanation ||
+      recommendation.verdict_explanation ||
+      response?.message ||
+      "No bottom-line summary available yet.",
+    isInsufficient: response?.analysis_status === "INSUFFICIENT_DATA",
+    proUnlocked: Boolean(response?.full_analysis),
   };
 }
 
-// ─── Components ──────────────────────────────────────────────────────────────
-
-function VerdictBadge({ verdict, color, explanation }) {
+function StatusIcon({ verdict }) {
+  if (verdict === "BUY") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-10 w-10 md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="2.25">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.5 2.5L16 9.5" />
+      </svg>
+    );
+  }
+  if (verdict === "WALK") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-10 w-10 md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="2.25">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9 9l6 6M15 9l-6 6" />
+      </svg>
+    );
+  }
+  if (verdict === "INSUFFICIENT_DATA") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-10 w-10 md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="2.25">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v5" />
+        <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
   return (
-    <div style={{ borderRadius: 12, overflow: "hidden", boxShadow: "0 4px 20px rgba(0,0,0,0.12)" }}>
-      <div style={{ backgroundColor: color, padding: "20px 28px", textAlign: "center" }}>
-        <div style={{ color: "#fff", fontSize: 28, fontWeight: 800, letterSpacing: 2, marginBottom: 4 }}>
-          {verdict === "GOOD DEAL" ? "✅" : verdict === "PASS" ? "🚫" : "⚡"} VERDICT: {verdict}
+    <svg viewBox="0 0 24 24" className="h-10 w-10 md:h-14 md:w-14" fill="none" stroke="currentColor" strokeWidth="2.25">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6" />
+      <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FlagIcon({ icon }) {
+  if (icon === "check") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.5 2.5L16 9.5" />
+      </svg>
+    );
+  }
+  if (icon === "wrench") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M15 6a4 4 0 0 0-5 5L4 17l3 3 6-6a4 4 0 0 0 5-5l-3 2-3-3 2-3z" />
+      </svg>
+    );
+  }
+  if (icon === "flood") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 3s4 4.5 4 8a4 4 0 1 1-8 0c0-3.5 4-8 4-8z" />
+        <path d="M4 20c1.5-1 2.5-1 4 0s2.5 1 4 0 2.5-1 4 0 2.5 1 4 0" />
+      </svg>
+    );
+  }
+  if (icon === "shield") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" />
+        <path d="M12 8v4" />
+        <circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 3l9 16H3l9-16z" />
+      <path d="M12 9v4" />
+      <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function CheckBadge() {
+  return (
+    <span className="animate-seided-check inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">
+      ✓
+    </span>
+  );
+}
+
+function VerdictBadge({ verdict, explanation }) {
+  const badgeClass = verdictStyles[verdict] || verdictStyles.NEGOTIATE;
+  const label = verdict === "WALK" ? "WALK AWAY" : verdict.replace(/_/g, " ");
+
+  return (
+    <section className="animate-seided-fade-up overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm transition-all duration-300 dark:border-slate-700 dark:bg-slate-900">
+      <div className={`border-b px-6 py-8 md:px-10 md:py-10 ${badgeClass}`}>
+        <div className="text-[11px] font-semibold uppercase tracking-[0.22em] opacity-70">Seided Verdict</div>
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-current">
+            <StatusIcon verdict={verdict} />
+          </div>
+          <div className="text-4xl font-extrabold tracking-tight md:text-7xl">{label}</div>
         </div>
       </div>
-      <div style={{ backgroundColor: "#f8f9fa", padding: "16px 28px", borderLeft: `5px solid ${color}` }}>
-        <p style={{ margin: 0, color: "#333", fontSize: 15, lineHeight: 1.6, fontStyle: "italic" }}>{explanation}</p>
+      <div className="px-6 py-5 text-base leading-8 text-slate-700 md:px-10 md:py-6 md:text-lg dark:text-slate-300">
+        {explanation}
       </div>
+    </section>
+  );
+}
+
+function SummaryMetrics({ data }) {
+  const cards = [
+    { label: "Price vs Market", value: data.priceVsMarket, emphasis: "text-amber-700" },
+    { label: "Neighborhood Trend", value: data.neighborhoodTrend, emphasis: "text-emerald-700" },
+    { label: "Recent Comp Range", value: data.recentComps, emphasis: "text-slate-900" },
+    { label: "Rental Comp", value: data.rentalComp, emphasis: "text-slate-900" },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {cards.map((card) => (
+        <div key={card.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-800/70">
+          <div className="text-[11px] uppercase tracking-[0.16em] text-slate-500">{card.label}</div>
+          <div className={`mt-2 text-lg font-bold md:text-xl ${card.emphasis}`}>{card.value}</div>
+        </div>
+      ))}
     </div>
   );
 }
 
-function SectionHeader({ title }) {
+function CostBreakdownTable({ data }) {
   return (
-    <div style={{
-      borderBottom: `3px solid ${NAVY}`,
-      paddingBottom: 6,
-      marginBottom: 16,
-      marginTop: 32,
-    }}>
-      <span style={{ fontSize: 13, fontWeight: 800, color: NAVY, letterSpacing: 1.5, textTransform: "uppercase" }}>
-        {title}
-      </span>
-    </div>
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-800/80">
+        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">
+          Monthly Cost Breakdown
+        </h3>
+        <p className="mt-2 text-sm text-slate-500">
+          Estimated using current payment assumptions, taxes, insurance, HOA, and PMI where applicable.
+        </p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm md:text-base">
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+            {(data.monthlyCosts || []).map((row) => (
+              <tr key={row.label}>
+                <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{row.label}</td>
+                <td className="px-5 py-4 text-right font-semibold text-slate-900 dark:text-white">{row.amount}</td>
+              </tr>
+            ))}
+            <tr className="bg-slate-900">
+              <td className="px-5 py-4 font-semibold text-white">Total Estimated Monthly</td>
+              <td className="px-5 py-4 text-right text-base font-bold text-[#E2C67A]">{data.totalMonthly}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
-function CostRow({ label, amount, isTotal }) {
+function RedFlagsGrid({ flags }) {
+  const severityMap = {
+    red: "border-rose-200 bg-rose-50 text-rose-900",
+    yellow: "border-amber-200 bg-amber-50 text-amber-900",
+    green: "border-emerald-200 bg-emerald-50 text-emerald-900",
+  };
+
   return (
-    <div style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: "10px 14px",
-      backgroundColor: isTotal ? NAVY : (label.includes("Total") ? "#f0f4f8" : "#fff"),
-      borderBottom: "1px solid #e8ecf0",
-    }}>
-      <span style={{ fontSize: 14, color: isTotal ? "#fff" : "#333", fontWeight: isTotal ? 700 : 400 }}>{label}</span>
-      <span style={{ fontSize: 14, color: isTotal ? GOLD : "#333", fontWeight: isTotal ? 700 : 600 }}>{amount}</span>
-    </div>
+    <section>
+      <div className="mb-4">
+        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">Red Flags & Watch Items</h3>
+      </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {(flags || []).map((flag, index) => (
+          <article
+            key={`${flag.title}-${index}`}
+            className={`group relative rounded-2xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${severityMap[flag.severity] || severityMap.yellow}`}
+          >
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5">
+                <FlagIcon icon={flag.icon} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h4 className="font-semibold">{flag.title}</h4>
+                  <button
+                    type="button"
+                    className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current/20 text-[11px] font-bold opacity-70 transition hover:opacity-100"
+                    aria-label={`More detail about ${flag.title}`}
+                  >
+                    i
+                  </button>
+                </div>
+                <p className="mt-1 text-sm leading-6 text-slate-700">{flag.text}</p>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute left-4 right-4 top-3 z-10 hidden rounded-xl border border-slate-200 bg-white/98 p-3 text-xs leading-5 text-slate-600 shadow-lg group-hover:block group-focus-within:block dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
+              Why it matters: {flag.text}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
-function LockOverlay({ onUpgrade, isCheckingOut }) {
+function NegotiationAccordion({ sections }) {
   return (
-    <div style={{
-      position: "relative",
-      borderRadius: 12,
-      overflow: "hidden",
-    }}>
-      {/* Blurred preview content */}
-      <div style={{ filter: "blur(5px)", pointerEvents: "none", userSelect: "none", opacity: 0.6 }}>
-        <div style={{ padding: "16px 20px", backgroundColor: "#f8f9fa", borderRadius: 12 }}>
-          <div style={{ height: 14, backgroundColor: "#ddd", borderRadius: 4, marginBottom: 10, width: "80%" }} />
-          <div style={{ height: 14, backgroundColor: "#ddd", borderRadius: 4, marginBottom: 10, width: "60%" }} />
-          <div style={{ height: 14, backgroundColor: "#ddd", borderRadius: 4, marginBottom: 10, width: "70%" }} />
-          <div style={{ height: 14, backgroundColor: "#ddd", borderRadius: 4, marginBottom: 10, width: "50%" }} />
-          <div style={{ height: 14, backgroundColor: "#ddd", borderRadius: 4, marginBottom: 10, width: "75%" }} />
-        </div>
+    <section className="space-y-3">
+      <div className="mb-4">
+        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">Negotiation Strategy</h3>
       </div>
-      {/* Overlay CTA */}
-      <div style={{
-        position: "absolute",
-        inset: 0,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "rgba(27,58,107,0.85)",
-        borderRadius: 12,
-        padding: 24,
-        textAlign: "center",
-      }}>
-        <div style={{ fontSize: 28, marginBottom: 8 }}>🔒</div>
-        <div style={{ color: "#fff", fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Full Analysis Unlocked with Seided Pro</div>
-        <div style={{ color: "#c8d8ea", fontSize: 13, marginBottom: 20, maxWidth: 280, lineHeight: 1.5 }}>
-          Red flags, negotiation strategy, price fairness, rental potential + a plain-English verdict
-        </div>
-        <button
-          onClick={onUpgrade}
-          disabled={isCheckingOut}
-          style={{
-            backgroundColor: GOLD,
-            color: "#fff",
-            border: "none",
-            borderRadius: 8,
-            padding: "12px 28px",
-            fontSize: 15,
-            fontWeight: 700,
-            cursor: isCheckingOut ? "wait" : "pointer",
-            opacity: isCheckingOut ? 0.85 : 1,
-            letterSpacing: 0.5,
-          }}>
-          {isCheckingOut ? "Opening Checkout..." : "Unlock Full Report — $29"}
-        </button>
-        <div style={{ color: "#aab8c8", fontSize: 11, marginTop: 10 }}>One-time purchase. No subscription required.</div>
-      </div>
+      {(sections || []).map((section, index) => (
+        <details
+          key={section.title}
+          className="group rounded-2xl border border-slate-200 bg-white shadow-sm"
+          open={index === 0}
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold text-slate-900">
+            <span>{section.title}</span>
+            <span className="text-slate-400 transition group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="border-t border-slate-200 px-5 py-4">
+            <ul className="space-y-3">
+              {(section.items || []).map((item, itemIndex) => (
+                <li key={`${section.title}-${itemIndex}`} className="flex gap-3 text-sm leading-6 text-slate-700">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#C8A84B]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+function ProUpgradeCard({ onUpgrade, isCheckingOut }) {
+  return (
+    <div className="rounded-2xl border border-[#E2C67A] bg-gradient-to-br from-[#FFF8E7] to-white p-6 text-center shadow-sm dark:border-[#8C6D1F] dark:from-slate-900 dark:to-slate-800">
+      <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6D1F]">Seided Pro</div>
+      <div className="mt-2 text-xl font-bold text-slate-900">Unlock negotiation strategy and risk detail</div>
+      <p className="mt-2 text-sm leading-6 text-slate-600">
+        See the full verdict rationale, detailed red flags, and a clean walk-away threshold.
+      </p>
+      <button
+        onClick={onUpgrade}
+        disabled={isCheckingOut}
+        className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 ${
+          isCheckingOut ? "cursor-wait bg-slate-400" : "bg-[#C8A84B] hover:-translate-y-0.5 hover:bg-[#B89434] hover:shadow-md active:scale-[0.99]"
+        }`}
+      >
+        {isCheckingOut && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />}
+        {isCheckingOut ? "Opening Checkout..." : "Unlock Full Report — $29"}
+      </button>
     </div>
   );
 }
 
 function LoadingAnimation() {
   const steps = [
-    { done: true,  label: "Pulling listing data from Zillow" },
-    { done: true,  label: "Fetching comparable sales (last 90 days)" },
-    { done: true,  label: "Calculating true monthly cost" },
-    { done: false, label: "Analyzing price fairness vs. market" },
-    { done: false, label: "Running red flag scan" },
-    { done: false, label: "Generating buyer recommendation" },
+    "Pulling listing details",
+    "Fetching comparable sales",
+    "Calculating fair value",
+    "Scanning risk flags",
+    "Building buyer recommendation",
   ];
+
   return (
-    <div style={{ padding: "40px 32px", textAlign: "center" }}>
-      <div style={{ fontSize: 40, marginBottom: 16 }}>🏠</div>
-      <div style={{ fontSize: 20, fontWeight: 700, color: NAVY, marginBottom: 6 }}>Analyzing this property...</div>
-      <div style={{ fontSize: 13, color: "#777", marginBottom: 32 }}>Seided is on your side. No agent. No conflict.</div>
-      <div style={{ textAlign: "left", maxWidth: 340, margin: "0 auto" }}>
-        {steps.map((step, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <div style={{
-              width: 22, height: 22, borderRadius: "50%", flexShrink: 0,
-              backgroundColor: step.done ? GREEN : "#e8ecf0",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 12, color: "#fff", fontWeight: 700,
-              border: step.done ? "none" : `2px solid ${GOLD}`,
-            }}>
-              {step.done ? "✓" : ""}
-            </div>
-            <span style={{ fontSize: 13, color: step.done ? "#333" : "#aaa", fontWeight: step.done ? 500 : 400 }}>
-              {step.label}
-            </span>
-            {!step.done && i === 3 && (
-              <span style={{ fontSize: 11, color: GOLD, fontWeight: 600 }}>analyzing...</span>
-            )}
+    <div className="animate-seided-fade-up rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <div className="flex flex-col items-center text-center">
+        <div className="animate-seided-glow h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-[#C8A84B]" />
+        <h3 className="mt-5 text-xl font-bold text-slate-900">Analyzing property</h3>
+        <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
+          Pulling listing details, comps, monthly costs, and underwriting signals.
+        </p>
+        <div className="mt-6 h-2 w-full max-w-md overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-[#C8A84B]" />
+        </div>
+      </div>
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {[1, 2, 3].map((card) => (
+          <div key={card} className="seided-shimmer rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+            <div className="h-3 w-20 rounded-full bg-slate-200 dark:bg-slate-700" />
+            <div className="mt-4 h-8 w-2/3 rounded-full bg-slate-200 dark:bg-slate-700" />
+            <div className="mt-3 h-3 w-full rounded-full bg-slate-200 dark:bg-slate-700" />
+            <div className="mt-2 h-3 w-4/5 rounded-full bg-slate-200 dark:bg-slate-700" />
           </div>
         ))}
       </div>
+      <ul className="mx-auto mt-8 max-w-md space-y-3">
+        {steps.map((step, index) => (
+          <li key={step} className="flex items-center gap-3 text-sm text-slate-700">
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                index < 2 ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500"
+              }`}
+            >
+              {index < 2 ? "✓" : index + 1}
+            </span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function ResultsView({ data, isPro, onUpgrade, isCheckingOut }) {
+function UpgradeSuccessBanner() {
   return (
-    <div>
-      {/* Property Header */}
-      <div style={{
-        backgroundColor: LIGHT_BLUE,
-        borderRadius: 12,
-        padding: "18px 22px",
-        marginBottom: 24,
-        borderLeft: `5px solid ${NAVY}`,
-      }}>
-        <div style={{ fontSize: 17, fontWeight: 700, color: NAVY, marginBottom: 4 }}>{data.address}</div>
-        <div style={{ fontSize: 13, color: "#555" }}>
+    <div className="animate-seided-fade-up flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+      <CheckBadge />
+      <span>Pro report unlocked. Full strategy and risk detail are now visible.</span>
+    </div>
+  );
+}
+
+function ResultsView({ data, isPro, onUpgrade, isCheckingOut, upgradeSuccess }) {
+  return (
+    <div className="space-y-6 md:space-y-8">
+      {upgradeSuccess && <UpgradeSuccessBanner />}
+      <div className="animate-seided-fade-up rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/70">
+        <div className="text-xl font-bold text-slate-900">{data.address}</div>
+        <div className="mt-2 text-sm leading-6 text-slate-600">
           {data.listingPrice} · {data.bedBath} · {data.propertyType} · Built {data.yearBuilt} · {data.daysOnMarket}
         </div>
       </div>
 
-      {/* FREE TIER: Monthly Cost Breakdown */}
-      <SectionHeader title="What It Actually Costs Per Month" />
-      <div style={{ fontSize: 12, color: "#777", marginBottom: 12, fontStyle: "italic" }}>
-        Estimated: 5% down, 30-year fixed at 6.8% interest rate
+      <div key={data.verdict} className="transition-all duration-300">
+        <VerdictBadge verdict={data.verdict} explanation={data.verdictExplanation} />
       </div>
-      <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #e0e7ef" }}>
-        {(data.monthlyCosts || []).map((row, i) => (
-          <CostRow key={i} label={row.label} amount={row.amount} />
-        ))}
-        <CostRow label="TOTAL ESTIMATED MONTHLY COST" amount={data.totalMonthly} isTotal />
-      </div>
-      <div style={{ fontSize: 13, color: "#555", marginTop: 10, fontStyle: "italic" }}>
-        For comparison: Renting a similar home in this area runs approximately {data.rentalComp}.
-      </div>
+      <SummaryMetrics data={data} />
 
-      {/* FREE TIER: Quick Price Check */}
-      <SectionHeader title="Quick Price Check" />
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 8 }}>
-        {[
-          { label: "Listed Price / Sq Ft", value: data.pricePerSqFt },
-          { label: "Area Average / Sq Ft", value: data.areaAvgPsf },
-          { label: "Price vs. Market", value: data.priceVsMarket, color: ORANGE },
-          { label: "Neighborhood Trend", value: data.neighborhoodTrend, color: GREEN },
-        ].map((item, i) => (
-          <div key={i} style={{
-            backgroundColor: "#f8f9fa", borderRadius: 8, padding: "12px 14px",
-            border: "1px solid #e8ecf0"
-          }}>
-            <div style={{ fontSize: 11, color: "#888", marginBottom: 4, textTransform: "uppercase", letterSpacing: 0.5 }}>{item.label}</div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: item.color || NAVY }}>{item.value}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* PAID TIER GATED CONTENT */}
-      <div style={{ marginTop: 32 }}>
-        <div style={{
-          display: "flex", alignItems: "center", gap: 10,
-          backgroundColor: isPro ? GREEN : NAVY,
-          color: "#fff", borderRadius: "10px 10px 0 0",
-          padding: "10px 18px",
-        }}>
-          <span style={{ fontSize: 14, fontWeight: 700 }}>
-            {isPro ? "✅ Full Analysis Unlocked" : "🔒 Full Analysis — Seided Pro"}
-          </span>
-          {!isPro && (
-            <span style={{
-              marginLeft: "auto", backgroundColor: GOLD, color: "#fff",
-              borderRadius: 20, padding: "3px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer"
-            }} onClick={onUpgrade}>Unlock $29</span>
-          )}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-6">
+          <CostBreakdownTable data={data} />
+          <RedFlagsGrid flags={data.flags} />
         </div>
-        <div style={{ border: "1px solid #e0e7ef", borderTop: "none", borderRadius: "0 0 10px 10px", padding: 16 }}>
+
+        <div className="space-y-6">
           {isPro ? (
-            <div>
-              {/* Verdict */}
-              <SectionHeader title="The Verdict" />
-              <VerdictBadge verdict={data.verdict} color={data.verdictColor} explanation={data.verdictExplanation} />
-
-              {/* Red Flags */}
-              <SectionHeader title="Red Flags & Things to Watch" />
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {(data.flags || []).map((flag, i) => (
-                  <div key={i} style={{
-                    display: "flex", gap: 10, alignItems: "flex-start",
-                    padding: "10px 12px", backgroundColor: "#fafafa",
-                    borderRadius: 8, borderLeft: `3px solid ${flag.color}`
-                  }}>
-                    <span style={{ fontSize: 16, flexShrink: 0 }}>{flag.icon}</span>
-                    <span style={{ fontSize: 13, color: "#333", lineHeight: 1.5 }}>{flag.text}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Negotiation Strategy */}
-              <SectionHeader title="Negotiation Strategy" />
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {(data.negotiationStrategy || []).map((tip, i) => (
-                  <div key={i} style={{
-                    display: "flex", gap: 10, alignItems: "flex-start",
-                    padding: "10px 12px", backgroundColor: LIGHT_BLUE,
-                    borderRadius: 8,
-                  }}>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: NAVY, minWidth: 22 }}>{i + 1}.</span>
-                    <span style={{ fontSize: 13, color: "#333", lineHeight: 1.5 }}>{tip}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Bottom Line */}
-              <SectionHeader title="Bottom Line" />
-              <div style={{
-                borderLeft: `5px solid ${GOLD}`, padding: "16px 20px",
-                backgroundColor: "#fffbf0", borderRadius: "0 8px 8px 0"
-              }}>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "#333", fontStyle: "italic" }}>
-                  {data.bottomLine}
-                </p>
-              </div>
-            </div>
+            <NegotiationAccordion sections={data.strategySections} />
           ) : (
-            <LockOverlay onUpgrade={onUpgrade} isCheckingOut={isCheckingOut} />
+            <ProUpgradeCard onUpgrade={onUpgrade} isCheckingOut={isCheckingOut} />
           )}
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">Bottom Line</div>
+            <p className="mt-4 text-sm leading-7 text-slate-700 md:text-base">{data.bottomLine}</p>
+          </section>
         </div>
       </div>
     </div>
   );
 }
 
-// ─── Main App ────────────────────────────────────────────────────────────────
 export default function SeidedApp() {
   const [inputValue, setInputValue] = useState("");
-  const [phase, setPhase] = useState("input"); // input | loading | results
+  const [phase, setPhase] = useState("input");
   const [selectedTier, setSelectedTier] = useState("free");
   const [isPro, setIsPro] = useState(false);
   const [analysisData, setAnalysisData] = useState(SAMPLE_ANALYSIS);
   const [statusMessage, setStatusMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [inputError, setInputError] = useState("");
+  const [upgradeSuccess, setUpgradeSuccess] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (!upgradeSuccess) return undefined;
+    const timer = window.setTimeout(() => setUpgradeSuccess(false), 3200);
+    return () => window.clearTimeout(timer);
+  }, [upgradeSuccess]);
+
+  const statusTone = useMemo(() => {
+    const message = statusMessage.toLowerCase();
+    if (!message) return "text-slate-500";
+    if (message.includes("error") || message.includes("invalid") || message.includes("failed")) {
+      return "text-rose-700";
+    }
+    return "text-slate-600";
+  }, [statusMessage]);
+
+  const validateInput = (value) => {
+    const cleaned = value.trim();
+    if (!cleaned) return "Please paste a Zillow URL or Auburn address.";
+    if (cleaned.includes("zillow.com") && !cleaned.includes("/homedetails/")) {
+      return "Please paste a direct Zillow listing URL that includes /homedetails/.";
+    }
+    return "";
+  };
 
   const handleAnalyze = async () => {
     const cleanedInput = inputValue.trim();
-    if (!cleanedInput || isSubmitting) return;
+    const validationError = validateInput(cleanedInput);
+    if (validationError || isSubmitting) {
+      setInputError(validationError);
+      return;
+    }
 
+    setInputError("");
     setStatusMessage("");
     setIsSubmitting(true);
     setPhase("loading");
     setIsPro(false);
+
     trackEvent("react_analysis_clicked", {
       tier: selectedTier,
       input_type: cleanedInput.includes("zillow.com") ? "zillow_url" : "address",
     });
 
-    const minimumLoadingDelay = new Promise((resolve) => setTimeout(resolve, 950));
+    const minimumDelay = new Promise((resolve) => setTimeout(resolve, 900));
+
     try {
       const responsePromise = fetch(`${API_BASE}/api/analyze`, {
         method: "POST",
@@ -443,12 +694,17 @@ export default function SeidedApp() {
         return data;
       });
 
-      const [data] = await Promise.all([responsePromise, minimumLoadingDelay]);
+      const [data] = await Promise.all([responsePromise, minimumDelay]);
       const uiData = mapApiAnalysisToUi(data);
       setAnalysisData(uiData);
       setIsPro(selectedTier === "pro" && Boolean(data.full_analysis));
       setPhase("results");
-      setStatusMessage("Live analysis completed.");
+      setStatusMessage(
+        uiData.isInsufficient
+          ? "Analysis completed with insufficient evidence. Seided is withholding a confident verdict."
+          : "Live analysis completed."
+      );
+
       localStorage.setItem(
         "seided_last_analysis",
         JSON.stringify({
@@ -458,16 +714,18 @@ export default function SeidedApp() {
           saved_at: new Date().toISOString(),
         })
       );
+
       trackEvent("react_analysis_completed", {
         tier: selectedTier,
-        verdict: data.full_analysis && data.full_analysis.verdict,
+        verdict: data?.recommendation?.verdict,
       });
     } catch (error) {
       setPhase("input");
-      setStatusMessage(String(error.message || "Analysis failed."));
+      setStatusMessage(String(error?.message || "Analysis failed."));
+      setInputError(String(error?.message || "Analysis failed."));
       trackEvent("react_analysis_failed", {
         tier: selectedTier,
-        reason: String(error.message || "unknown_error"),
+        reason: String(error?.message || "unknown_error"),
       });
     } finally {
       setIsSubmitting(false);
@@ -480,7 +738,8 @@ export default function SeidedApp() {
     const propertyInput = inputValue.trim() || analysisData.address || "unknown_property";
     setIsCheckingOut(true);
     setStatusMessage("Creating checkout session...");
-    trackEvent("react_checkout_clicked", { source: "prototype_overlay" });
+
+    trackEvent("react_checkout_clicked", { source: "prototype_upgrade" });
 
     try {
       const response = await fetch(`${API_BASE}/api/payments/create-checkout-session`, {
@@ -494,20 +753,24 @@ export default function SeidedApp() {
         }),
       });
       const data = await response.json().catch(() => ({}));
+
       if (!response.ok || data.error) {
         if (data.code === "stripe_not_configured") {
           setIsPro(true);
+          setUpgradeSuccess(true);
           setStatusMessage("Stripe is not configured yet. Showing unlocked preview for now.");
           return;
         }
         throw new Error(data.error || `Checkout failed (${response.status})`);
       }
+
       if (!data.checkout_url) {
         throw new Error("Stripe did not return a checkout URL.");
       }
+
       window.location.href = data.checkout_url;
     } catch (error) {
-      setStatusMessage(String(error.message || "Checkout failed."));
+      setStatusMessage(String(error?.message || "Checkout failed."));
     } finally {
       setIsCheckingOut(false);
     }
@@ -518,122 +781,83 @@ export default function SeidedApp() {
     setPhase("input");
     setIsPro(false);
     setStatusMessage("");
+    setInputError("");
+    setUpgradeSuccess(false);
     setSelectedTier("free");
     setAnalysisData(SAMPLE_ANALYSIS);
   };
 
   return (
-    <div style={{
-      fontFamily: "'Helvetica Neue', Arial, sans-serif",
-      minHeight: "100vh",
-      backgroundColor: "#f0f4f8",
-    }}>
-      {/* ── Header ── */}
-      <div style={{
-        backgroundColor: NAVY,
-        padding: "0 24px",
-        boxShadow: "0 2px 12px rgba(0,0,0,0.2)",
-      }}>
-        <div style={{
-          maxWidth: 760, margin: "0 auto", height: 64,
-          display: "flex", alignItems: "center", justifyContent: "space-between"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{
-              width: 34, height: 34, borderRadius: 8,
-              backgroundColor: GOLD,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 18
-            }}>🏠</div>
+    <div className={isDarkMode ? "dark" : ""}>
+      <MotionStyles />
+      <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+      <header className="border-b border-slate-800 bg-slate-950 transition-colors duration-300 dark:border-slate-700">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#C8A84B] text-xl">🏠</div>
             <div>
-              <div style={{ color: "#fff", fontSize: 20, fontWeight: 800, letterSpacing: 0.5 }}>Seided</div>
-              <div style={{ color: "#8fa8c8", fontSize: 10, letterSpacing: 1, textTransform: "uppercase", marginTop: -2 }}>
-                100% Buyer-JennaSide AI
-              </div>
+              <div className="text-lg font-extrabold tracking-tight text-white">Seided</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Buyer-side intelligence</div>
             </div>
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div className="flex items-center gap-3">
             {phase !== "input" && (
-              <button onClick={handleReset} style={{
-                backgroundColor: "transparent", border: "1px solid #8fa8c8",
-                color: "#8fa8c8", borderRadius: 6, padding: "6px 14px",
-                fontSize: 12, cursor: "pointer"
-              }}>
-                ← New Analysis
+              <button
+                onClick={handleReset}
+                className="rounded-lg border border-slate-600 px-3 py-2 text-xs font-semibold text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:text-white"
+              >
+                New Analysis
               </button>
             )}
-            <button style={{
-              backgroundColor: GOLD, border: "none",
-              color: "#fff", borderRadius: 6, padding: "6px 16px",
-              fontSize: 12, fontWeight: 700, cursor: "pointer"
-            }}>
+            <button
+              onClick={() => setIsDarkMode((value) => !value)}
+              className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:text-white"
+            >
+              {isDarkMode ? "Light Mode" : "Dark Mode"}
+            </button>
+            <button className="rounded-lg bg-[#C8A84B] px-4 py-2 text-xs font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#B89434] hover:shadow-md active:scale-[0.99]">
               Sign In
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* ── Main ── */}
-      <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 16px 60px" }}>
-
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-10 lg:px-8">
         {phase === "input" && (
-          <div>
-            {/* Hero */}
-            <div style={{ textAlign: "center", marginBottom: 40 }}>
-              <div style={{
-                display: "inline-block", backgroundColor: LIGHT_BLUE,
-                color: NAVY, fontSize: 12, fontWeight: 700, letterSpacing: 1,
-                textTransform: "uppercase", padding: "5px 14px", borderRadius: 20, marginBottom: 16
-              }}>
+          <div className="animate-seided-fade-up space-y-8">
+            <section className="text-center">
+              <div className="inline-flex rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
                 No agent. No conflict. Just the truth.
               </div>
-              <h1 style={{ fontSize: 36, fontWeight: 900, color: NAVY, margin: "0 0 12px", lineHeight: 1.2 }}>
-                Should you buy<br />this home?
+              <h1 className="mt-5 text-4xl font-black tracking-tight text-slate-950 md:text-6xl lg:text-7xl dark:text-white">
+                Should you buy this home?
               </h1>
-              <p style={{ fontSize: 16, color: "#555", maxWidth: 420, margin: "0 auto", lineHeight: 1.6 }}>
-                Paste any Zillow link or address. Seided tells you if the price is fair, what it'll really cost, and whether to buy, negotiate, or walk.
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-600 md:text-lg lg:text-xl dark:text-slate-300">
+                Paste a Zillow listing or Auburn address. Seided tells you what the home really costs, where the risk sits,
+                and whether to buy, negotiate, or walk.
               </p>
-            </div>
+            </section>
 
-            {/* Input Card */}
-            <div style={{
-              backgroundColor: "#fff", borderRadius: 16,
-              padding: 28, boxShadow: "0 4px 24px rgba(27,58,107,0.10)",
-              marginBottom: 32,
-            }}>
-              <label style={{ fontSize: 13, fontWeight: 700, color: NAVY, display: "block", marginBottom: 8 }}>
-                Zillow Link or Property Address
+            <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-300 md:p-6 dark:border-slate-700 dark:bg-slate-900">
+              <label className="mb-3 block text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">
+                Zillow URL or Property Address
               </label>
-              <div style={{ display: "flex", gap: 10 }}>
+              <div className="flex flex-col gap-3 md:flex-row">
                 <input
                   value={inputValue}
-                  onChange={e => setInputValue(e.target.value)}
-                  onKeyDown={e => e.key === "Enter" && handleAnalyze()}
-                  placeholder="e.g. zillow.com/homedetails/... or 412 Magnolia Dr, Auburn AL"
-                  style={{
-                    flex: 1, padding: "13px 16px", fontSize: 14,
-                    border: "2px solid #dde4ee", borderRadius: 10,
-                    outline: "none", color: "#333",
-                    fontFamily: "inherit",
-                    transition: "border-color 0.2s",
-                  }}
-                  onFocus={e => e.target.style.borderColor = NAVY}
-                  onBlur={e => e.target.style.borderColor = "#dde4ee"}
+                  onChange={(event) => setInputValue(event.target.value)}
+                  onKeyDown={(event) => event.key === "Enter" && handleAnalyze()}
+                  placeholder="Paste a Zillow listing URL, e.g. https://www.zillow.com/homedetails/..."
+                  className={`w-full rounded-2xl border px-5 py-4 text-base outline-none transition duration-200 md:text-lg ${
+                    inputError
+                      ? "border-rose-400 bg-rose-50 text-rose-900 placeholder:text-rose-400 focus:ring-2 focus:ring-rose-200"
+                      : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500"
+                  }`}
                 />
                 <select
                   value={selectedTier}
-                  onChange={e => setSelectedTier(e.target.value)}
-                  style={{
-                    minWidth: 170,
-                    padding: "13px 12px",
-                    fontSize: 13,
-                    border: "2px solid #dde4ee",
-                    borderRadius: 10,
-                    outline: "none",
-                    color: "#333",
-                    fontFamily: "inherit",
-                    backgroundColor: "#fff",
-                  }}
+                  onChange={(event) => setSelectedTier(event.target.value)}
+                  className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-4 text-base text-slate-900 outline-none transition duration-200 focus:border-slate-900 focus:ring-2 focus:ring-slate-200 md:w-48 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                 >
                   <option value="free">Free Tier</option>
                   <option value="pro">Pro Tier ($29)</option>
@@ -641,125 +865,61 @@ export default function SeidedApp() {
                 <button
                   onClick={handleAnalyze}
                   disabled={isSubmitting}
-                  style={{
-                    backgroundColor: NAVY, color: "#fff",
-                    border: "none", borderRadius: 10,
-                    padding: "13px 22px", fontSize: 14, fontWeight: 700,
-                    cursor: isSubmitting ? "wait" : "pointer", whiteSpace: "nowrap",
-                    opacity: isSubmitting ? 0.85 : 1,
-                    transition: "background-color 0.2s",
-                  }}
-                  onMouseEnter={e => { if (!isSubmitting) e.target.style.backgroundColor = "#142d57"; }}
-                  onMouseLeave={e => { e.target.style.backgroundColor = NAVY; }}
+                  className={`inline-flex rounded-2xl px-6 py-4 text-base font-semibold text-white transition duration-200 md:min-w-[180px] items-center justify-center gap-2 ${
+                    isSubmitting ? "cursor-wait bg-slate-400" : "bg-slate-900 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-md active:scale-[0.99]"
+                  }`}
                 >
-                  {isSubmitting ? "Analyzing..." : "Analyze →"}
+                  {isSubmitting && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />}
+                  {isSubmitting ? "Analyzing..." : "Analyze"}
                 </button>
               </div>
-              {statusMessage && (
-                <div style={{
-                  marginTop: 12,
-                  fontSize: 12,
-                  color: statusMessage.toLowerCase().includes("failed") || statusMessage.toLowerCase().includes("error")
-                    ? RED
-                    : NAVY,
-                }}>
-                  {statusMessage}
-                </div>
-              )}
+              {inputError && <p className="mt-3 text-sm font-medium text-rose-700">{inputError}</p>}
+              {statusMessage && <p className={`mt-3 text-sm ${statusTone}`}>{statusMessage}</p>}
 
-              {/* Free vs Pro */}
-              <div style={{ display: "flex", gap: 16, marginTop: 20 }}>
-                {[
-                  { tier: "Free", color: "#e8f5ee", border: GREEN, icon: "✅", items: ["Monthly cost breakdown", "Quick price check vs. market"] },
-                  { tier: "Full Report — $29", color: "#fff8ec", border: GOLD, icon: "⚡", items: ["Buy / Negotiate / Walk verdict", "Red flags & risk scan", "Negotiation strategy", "Rental potential analysis"] },
-                ].map((t, i) => (
-                  <div key={i} style={{
-                    flex: 1, backgroundColor: t.color,
-                    border: `1px solid ${t.border}`, borderRadius: 10,
-                    padding: "12px 14px"
-                  }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginBottom: 8 }}>
-                      {t.icon} {t.tier}
-                    </div>
-                    {t.items.map((item, j) => (
-                      <div key={j} style={{ fontSize: 12, color: "#555", marginBottom: 4, paddingLeft: 4 }}>
-                        · {item}
-                      </div>
-                    ))}
-                  </div>
-                ))}
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 transition-transform duration-200 hover:-translate-y-0.5 dark:border-emerald-900 dark:bg-emerald-950/30">
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">Free</div>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                    <li>Monthly cost breakdown</li>
+                    <li>Quick price check vs market</li>
+                    <li>Core verdict preview</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-[#E2C67A] bg-[#FFF8E7] p-4 transition-transform duration-200 hover:-translate-y-0.5 dark:border-[#8C6D1F] dark:bg-[#2B2410]">
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6D1F]">Seided Pro</div>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                    <li>Large verdict hero + rationale</li>
+                    <li>Red flags, strategy, and walk-away threshold</li>
+                    <li>Full buyer-side recommendation</li>
+                  </ul>
+                </div>
               </div>
-            </div>
+            </section>
 
-            {/* Trust Bar */}
-            <div style={{
-              display: "flex", justifyContent: "center", gap: 32,
-              flexWrap: "wrap"
-            }}>
-              {[
-                { icon: "🤝", text: "Zero agent relationships" },
-                { icon: "📊", text: "Real comp data" },
-                { icon: "🔒", text: "Your info stays private" },
-              ].map((item, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, color: "#777", fontSize: 13 }}>
-                  <span>{item.icon}</span>
-                  <span>{item.text}</span>
-                </div>
-              ))}
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-slate-500">
+              <div>🤝 Zero agent relationships</div>
+              <div>📊 Deterministic underwriting</div>
+              <div>🔒 Trust-first error handling</div>
             </div>
           </div>
         )}
 
-        {phase === "loading" && (
-          <div style={{
-            backgroundColor: "#fff", borderRadius: 16,
-            boxShadow: "0 4px 24px rgba(27,58,107,0.10)",
-          }}>
-            <LoadingAnimation />
-          </div>
-        )}
+        {phase === "loading" && <LoadingAnimation />}
 
         {phase === "results" && (
-          <div>
-            <div style={{
-              backgroundColor: "#fff", borderRadius: 16, padding: 28,
-              boxShadow: "0 4px 24px rgba(27,58,107,0.10)",
-            }}>
-              <ResultsView data={analysisData} isPro={isPro} onUpgrade={handleUpgrade} isCheckingOut={isCheckingOut} />
-            </div>
-
-            {isPro && (
-              <div style={{
-                marginTop: 20, backgroundColor: LIGHT_BLUE,
-                borderRadius: 12, padding: "14px 20px",
-                display: "flex", alignItems: "center", gap: 12,
-                border: `1px solid #c2d8f0`
-              }}>
-                <span style={{ fontSize: 20 }}>📩</span>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: NAVY }}>Want this as a PDF?</div>
-                  <div style={{ fontSize: 12, color: "#555" }}>We'll email you a formatted Deal Breakdown report you can share with your lender or agent.</div>
-                </div>
-                <button style={{
-                  marginLeft: "auto", backgroundColor: NAVY, color: "#fff",
-                  border: "none", borderRadius: 8, padding: "8px 16px",
-                  fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap"
-                }}>
-                  Send Report
-                </button>
-              </div>
-            )}
-          </div>
+          <ResultsView
+            data={analysisData}
+            isPro={isPro}
+            onUpgrade={handleUpgrade}
+            isCheckingOut={isCheckingOut}
+            upgradeSuccess={upgradeSuccess}
+          />
         )}
-      </div>
+      </main>
 
-      {/* ── Footer ── */}
-      <div style={{
-        borderTop: "1px solid #dde4ee", padding: "20px 24px",
-        textAlign: "center", color: "#aaa", fontSize: 12,
-        backgroundColor: "#fff"
-      }}>
+      <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500">
         Seided is for informational purposes only and does not constitute financial or legal advice. · seided.ai · © 2026
+      </footer>
       </div>
     </div>
   );
